@@ -6,11 +6,12 @@
     "branch": "main",
     "repository_root": "C:\\WT_EDI\\AutoHeal-AI",
     "base_commit": "1cf073c",
+    "release_commit": "dc500663c0be28ef0675173339381e08b6d11b5d",
     "legacy_nested_head_commit": "2f66070",
     "git_tag_created": true,
-    "git_tag_status": "v1.0.0-final local annotated release tag created after flattening AutoHealAI onto main cleanly"
+    "git_tag_status": "v1.0.0-final local annotated release tag on dc50066 after flattening AutoHealAI onto main; post-Compose verification docs synced cleanly on main"
   },
-  "timestamp_utc": "2026-12-03T18:05:00Z",
+  "timestamp_utc": "2026-12-03T18:35:00Z",
   "core_manifest": {
     "docker_compose": "docker-compose.yml",
     "kubernetes_manifests": "k8s/kustomization.yaml",
@@ -68,19 +69,19 @@
     "timestamp_utc": "2026-11-01T09:30:00Z"
   },
   "phase_20_final_acceptance": {
-    "automated_tests_passing": "471 passed, 0 failed (41.84s)",
+    "automated_tests_passing": "471 passed, 0 failed (88.66s)",
     "postgres_protected_target_guard": "VERIFIED (Registry + Policy + Docker/K8s/Simulated Adapters + Executor + ServiceMonitor + API HTTP 403)",
     "diagnosis_mismatch_and_hypothesis_reporting": "VERIFIED (Model output preserved verbatim; contradiction/mismatch warnings & hypothesis markers in UI & PDF)",
-    "prometheus_telemetry_integration": "PARTIALLY_VERIFIED (PROMETHEUS_URL=http://prometheus:9090 configured in docker-compose.yml; query_prometheus_metrics NaN filter unit tested; live post-edit Compose re-run pending)",
-    "frontend_lint_and_build": "VERIFIED (eslint 0 errors/warnings; vite build succeeded in 411ms)",
-    "browser_verification_screenshots": "VERIFIED (15 PNG screenshots via headless Edge CDP + live Nginx Compose Playwright run, 0 errors)",
+    "prometheus_telemetry_integration": "VERIFIED (live Compose /api/telemetry/metrics returned prometheus_available: true, source: PROMETHEUS, http://prometheus:9090; real series up_services/latency_p50_ms/latency_p95_ms/process_cpu_seconds/process_memory_mb rendered; unpopulated http_5xx_ratio explicitly marked NOT AVAILABLE)",
+    "frontend_lint_and_build": "VERIFIED (eslint 0 errors/warnings; vite build succeeded in 503ms)",
+    "browser_verification_screenshots": "VERIFIED (15 PNG screenshots via headless Edge CDP + live Nginx Compose Playwright & Edge runs, 0 API failures)",
     "express_gateway_e2e_integration": "VERIFIED (live Nginx -> Express Gateway -> FastAPI & Spring Boot inside Compose + test_express_gateway_e2e.py)",
     "model_integrity_validated": true,
     "audit_legacy_v1_compatibility": "VERIFIED (882 legacy v1 records preserved; unhashed v1 records marked cryptographically unverified)",
     "historical_live_run_b1fd65fd": "RESTART_SUCCEEDED_RECOVERY_UNVERIFIED (container 23efde970338 restarted on 2026-11-17; ver-ea045573 sample_history empty)",
-    "docker_compose_9_container_runtime": "PARTIALLY_VERIFIED (isolated autoheal-phase20-acceptance passed prior to final PROMETHEUS_URL/safety edits; post-edit Compose re-check pending)",
+    "docker_compose_9_container_runtime": "VERIFIED (post-edit isolated autoheal-phase20-acceptance passed: 9 healthy containers + flyway exit 0, direct postgres HTTP 403 block, corrected inc-web-service-384bc28d BLOCKED/CONTRADICTED_HYPOTHESIS/RECOVERED_EXTERNALLY, PDF 8692 bytes SHA-256 92643df7710d4cf4b2a7d12df8881d1817f03e259ba2e4dd359a9359bfe2992d; cleanly torn down)",
     "spring_boot_live_integration": "VERIFIED (direct/gateway/Nginx 200 UP, PostgreSQL dependencies UP, live stop 503 fallback, live restart 200 recovery)",
-    "demonstration_screen_recording": "VERIFIED (docs/handover_evidence/autoheal_ai_demonstration.webm; 00:06:11.64, 31064040 bytes, 1280x720 VP8 @ 25 fps, SHA-256 ed2a78ac5507cb5b39127823068e8a68126c7c3fa3b0cdc71c973f8a9374b910)",
+    "demonstration_screen_recording": "VERIFIED (docs/handover_evidence/autoheal_ai_demonstration.webm; 00:06:11.64, 31064040 bytes, 1280x720 VP8 @ 25 fps, SHA-256 ed2a78ac5507cb5b39127823068e8a68126c7c3fa3b0cdc71c973f8a9374b910; Edge playback verified duration 371.64s, currentTime 1.5658s, error null)",
     "kubernetes_minikube_cluster_runtime": "PARTIALLY_VERIFIED (kubectl kustomize k8s + 30 unit tests pass; live Minikube NOT VERIFIED — minikube CLI absent, zero kubectl contexts, insufficient host RAM/disk for 6144 MB VM)"
   }
 }

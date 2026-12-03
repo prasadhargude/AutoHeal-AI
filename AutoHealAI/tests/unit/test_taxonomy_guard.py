@@ -160,4 +160,4 @@ def test_action_registry_rejects_incompatible_combinations():
     # Any action on protected infrastructure is rejected
     with pytest.raises(RegistrySecurityViolation) as exc_info:
         ActionRegistry.validate_action_target(RecoveryActionType.RESTART_CONTAINER, "prometheus")
-    assert "protected observability/control infrastructure" in str(exc_info.value)
+    assert "protected observability/control/database infrastructure" in str(exc_info.value)
