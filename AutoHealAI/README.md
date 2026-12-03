@@ -7,7 +7,7 @@
 [![Metrics: Prometheus](https://img.shields.io/badge/Metrics-Prometheus-E6522C.svg?logo=prometheus&logoColor=white)](#observability--telemetry-stack)
 [![Tracing: Tempo](https://img.shields.io/badge/Tracing-Grafana%20Tempo-F46800.svg?logo=grafana&logoColor=white)](#observability--telemetry-stack)
 [![Database: PostgreSQL 16](https://img.shields.io/badge/Database-PostgreSQL%2016-336791.svg?logo=postgresql&logoColor=white)](#core-services)
-[![Tests: 416 Passing](https://img.shields.io/badge/Tests-416%20Passed-brightgreen.svg)](#9-automated-testing--validation)
+[![Tests: 471 Passing](https://img.shields.io/badge/Tests-471%20Passed-brightgreen.svg)](#9-automated-testing--validation)
 
 ---
 
@@ -44,7 +44,7 @@ $$\text{Detect} \longrightarrow \text{Diagnose} \longrightarrow \text{Policy Gat
 | **Phase 6–17** | Recovery Controller & Audit | State machine, safety gates, verifier, emergency interlock, operator REST API, audit logs. | ✅ Completed |
 | **Phase 18** | Kubernetes Manifests | Rendered K8s manifests (`k8s/`). Cluster deployment pending authorization. | ⚠️ Manifests Verified |
 | **Phase 19** | Integration & Reliability | 40 integration & safety tests, earlier baseline suite (`369` tests), research evaluation. | ✅ Completed |
-| **Phase 20** | SRE Operations Platform, Demo & Handover | 10-section React 19 UI, Express 5 gateway, audit compatibility, PDF Reports Center, **`416` tests passing** (`v1.0.0-final` manifest; recording & git tag outstanding). | ⚠️ Partially Complete |
+| **Phase 20** | SRE Operations Platform, Demo & Handover | 10-section React 19 UI, Express 5 gateway, PostgreSQL permanent target protection, PDF Reports Center, **`471` tests passing**, 6m11s demonstration video, `v1.0.0-final` tag on consolidated `main`. | ⚠️ Partially Complete *(Live Minikube pending)* |
 
 *Note on Kubernetes/Minikube:* Docker Compose is the established and verified development and demonstration path. Kubernetes manifests (`k8s/`) render cleanly via `kubectl kustomize`, but live Minikube cluster deployment remains pending explicit external cluster authorization.
 
@@ -83,7 +83,7 @@ $$\text{Detect} \longrightarrow \text{Diagnose} \longrightarrow \text{Policy Gat
 
 | Service | Runtime / Technology | Published Port | Internal Port | Health / Status Endpoint |
 |---|---|---|---|---|
-| `autoheal-frontend` | React 18 / Nginx 1.27 | `80` | `80` | `http://localhost/` |
+| `autoheal-frontend` | React 19 / Nginx 1.27 | `80` | `80` | `http://localhost/` |
 | `autoheal-api-gateway` | Node.js 20 / Express 5 | `3000` | `3000` | `http://localhost:3000/health` |
 | `autoheal-web-service` | Java 21 / Spring Boot 4 | `8080` | `8080` | `http://localhost:8080/actuator/health` |
 | `autoheal-ai-service` | Python 3.12 / FastAPI | `8000` | `8000` | `http://localhost:8000/health` |
@@ -166,11 +166,22 @@ Models valid: True
 
 ## 7. Starting the Supported Local Environment (Docker Compose)
 
-Docker Compose is the established development path.
+Docker Compose is the established development path. For full sequenced commands and troubleshooting, see [`HOW_TO_RUN.md`](HOW_TO_RUN.md).
 
-### Launch All Services
+### One-Click Startup (Windows)
+```powershell
+.\start-autoheal.bat
+```
+
+### Launch All Services Manually (Sequenced)
 ```bash
-docker compose up -d --build
+docker compose build web-service ai-service api-gateway frontend
+docker compose up -d --wait postgres
+docker compose up --exit-code-from flyway flyway
+docker compose up -d --wait web-service ai-service
+docker compose up -d --wait --remove-orphans api-gateway frontend
+docker compose up -d tempo otel-collector
+docker compose up -d --wait prometheus grafana
 ```
 
 ### Check Service Health & Readiness
@@ -238,16 +249,16 @@ Confidence: 0.825
 The test suite covers unit contracts, integration workflows, safety/resilience invariants, knowledge-base persistence, and fixture compatibility.
 
 ```bash
-# Run all repository tests (current Phase 20 final acceptance count: 416 passed, 0 failed)
+# Run all repository tests (verified acceptance count: 471 passed, 0 failed)
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python -m pytest tests/ -q --tb=short
 
-# Run dedicated Phase 19 integration and safety suite (40 baseline tests)
+# Run dedicated Phase 19 integration and safety suite
 python -m pytest tests/unit/test_phase_19_contracts.py tests/integration/test_phase_19_end_to_end_workflow.py tests/safety/test_phase_19_safety_resilience.py tests/unit/test_knowledge_base_persistence.py -v
 
 # Run frontend lint and production build
 cd frontend && npm run lint && npm run build
 ```
-Current release-readiness verification: **`416 / 416` Python tests pass** (`35.98s`), expanding upon the earlier Phase 19 baseline milestone of `369` tests with Phase 20 audit compatibility, live-execution substantiation, Reports Center integrity, operations API, and Express 5 gateway integration suites.
+Current release verification: **`471 / 471` Python tests pass** (`88.66s`), expanding upon the earlier Phase 19 baseline (`369`) and Phase 20 close-out (`416`) milestones with permanent PostgreSQL target protection, contradiction/hypothesis checks, and Prometheus range-query verification.
 
 ---
 
@@ -297,13 +308,15 @@ docker compose down -v
 | `Port 5432 / 3000 / 8080 already in use` | A local service occupies the port. | Change port mapping in `.env` (e.g. `GATEWAY_PORT=3005`), or stop conflicting host services. |
 | `ModelIntegrityError: SHA-256 mismatch` | Model joblib artifact in `models/` was modified. | Check git status for `models/`; restore from clean repository clone or run `verify_model_artifacts()`. |
 | `HikariPool connection timeout` | Postgres container still initializing when Spring Boot boots. | Wait 15 seconds; Spring Boot includes retry policies. Check database logs: `docker compose logs postgres`. |
-| `Action blocked with reason: Cooldown active` | Policy safety gate prevented rapid-fire execution within 60s. | Expected behavior. Wait 60 seconds before triggering another remediation on the same service. |
-| `Action blocked: Unallowlisted target` | Attempted recovery action on non-permitted service (e.g. Prometheus). | Only `web-service`, `ai-service`, `api-gateway`, and `postgres` are in the security allowlist. |
+| `Action blocked with reason: Cooldown active` | Policy safety gate prevented rapid-fire execution within the cooldown window (`300s` per-target / `120s` global). | Expected behavior. Wait for the cooldown window to expire before retrying remediation. |
+| `403 Protected-target / Unallowlisted target` | Attempted recovery action on permanently protected (`postgres*`, Prometheus, Grafana, Tempo) or unallowlisted service. | Expected guardrail. Only `web-service`, `api-gateway`, and `autoheal-demo-target` are permitted recovery targets; PostgreSQL is permanently protected. |
 
 ---
 
 ## 13. Documentation Index
 
+- Step-by-Step How to Run Guide: [`HOW_TO_RUN.md`](HOW_TO_RUN.md) & [`start-autoheal.bat`](start-autoheal.bat)
+- Technical Architecture & System Design: [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md)
 - Detailed Architecture & Flow Diagrams: [`docs/diagrams/ARCHITECTURE_DIAGRAMS.md`](docs/diagrams/ARCHITECTURE_DIAGRAMS.md)
 - Demonstration Script (5–8 minutes): [`docs/demonstration_script.md`](docs/demonstration_script.md)
 - Release & Handover Checklist: [`docs/release_and_handover_checklist.md`](docs/release_and_handover_checklist.md)
