@@ -1,0 +1,568 @@
+{
+  "scenario_analysis": {
+    "SCN_CPU_STRESS": [
+      {
+        "eid": "exp_scn_cpu_stress_beb48121",
+        "repetition": 1,
+        "target": "dedicated-worker",
+        "fault_type": "CPU_OVERLOAD",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 24.2,
+        "gw_5xx_rate_fault": 24.2,
+        "gw_req_rate_base": 382.6,
+        "gw_req_rate_fault": 382.5333,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      },
+      {
+        "eid": "exp_scn_cpu_stress_3384cebe",
+        "repetition": 2,
+        "target": "dedicated-worker",
+        "fault_type": "CPU_OVERLOAD",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 24.2,
+        "gw_5xx_rate_fault": 24.2,
+        "gw_req_rate_base": 408.6,
+        "gw_req_rate_fault": 408.6667,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      }
+    ],
+    "SCN_DB_OUTAGE": [
+      {
+        "eid": "exp_scn_db_outage_b45f3693",
+        "repetition": 1,
+        "target": "postgres",
+        "fault_type": "DATABASE_UNAVAILABLE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 4,
+        "baseline_windows": 3,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 24.6667,
+        "gw_5xx_rate_fault": 24.65,
+        "gw_req_rate_base": 473.8667,
+        "gw_req_rate_fault": 477.25,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 56.0,
+        "ws_error_logs_fault": 32.0
+      },
+      {
+        "eid": "exp_scn_db_outage_f37667d4",
+        "repetition": 2,
+        "target": "postgres",
+        "fault_type": "DATABASE_UNAVAILABLE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 4,
+        "baseline_windows": 3,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 26.0,
+        "gw_5xx_rate_fault": 25.9,
+        "gw_req_rate_base": 490.0,
+        "gw_req_rate_fault": 493.65,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 48.0,
+        "ws_error_logs_fault": 32.0
+      }
+    ],
+    "SCN_MEM_PRESSURE": [
+      {
+        "eid": "exp_scn_mem_pressure_b0759abb",
+        "repetition": 1,
+        "target": "dedicated-worker",
+        "fault_type": "MEMORY_PRESSURE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 24.2,
+        "gw_5xx_rate_fault": 24.2,
+        "gw_req_rate_base": 429.1,
+        "gw_req_rate_fault": 428.9333,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      },
+      {
+        "eid": "exp_scn_mem_pressure_1bbddc27",
+        "repetition": 2,
+        "target": "dedicated-worker",
+        "fault_type": "MEMORY_PRESSURE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": null,
+        "target_avail_fault": null,
+        "target_cpu_base": null,
+        "target_cpu_fault": null,
+        "target_mem_base": null,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 24.2,
+        "gw_5xx_rate_fault": 24.2,
+        "gw_req_rate_base": 452.4,
+        "gw_req_rate_fault": 452.0667,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      }
+    ],
+    "SCN_NORMAL_BASELINE": [
+      {
+        "eid": "exp_scn_normal_baseline_1fed4421",
+        "repetition": 1,
+        "target": "api-gateway",
+        "fault_type": "NONE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 0,
+        "baseline_windows": 7,
+        "target_avail_base": 1.0,
+        "target_avail_fault": null,
+        "target_cpu_base": 75.9387,
+        "target_cpu_fault": null,
+        "target_mem_base": 83495204.5714,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 27.0,
+        "gw_5xx_rate_fault": null,
+        "gw_req_rate_base": 680.8857,
+        "gw_req_rate_fault": null,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": null,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      },
+      {
+        "eid": "exp_scn_normal_baseline_725addd7",
+        "repetition": 2,
+        "target": "api-gateway",
+        "fault_type": "NONE",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 0,
+        "baseline_windows": 7,
+        "target_avail_base": 1.0,
+        "target_avail_fault": null,
+        "target_cpu_base": 77.5324,
+        "target_cpu_fault": null,
+        "target_mem_base": 88600576.0,
+        "target_mem_fault": null,
+        "gw_5xx_rate_base": 27.0,
+        "gw_5xx_rate_fault": null,
+        "gw_req_rate_base": 705.6286,
+        "gw_req_rate_fault": null,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": null,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      }
+    ],
+    "SCN_SVC_CRASH_AI": [
+      {
+        "eid": "exp_scn_svc_crash_ai_8cb5ef69",
+        "repetition": 1,
+        "target": "ai-service",
+        "fault_type": "SERVICE_CRASH",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 9,
+        "fault_windows": 4,
+        "baseline_windows": 5,
+        "target_avail_base": 1.0,
+        "target_avail_fault": 0.0,
+        "target_cpu_base": 5.816,
+        "target_cpu_fault": 6.5075,
+        "target_mem_base": 66143846.4,
+        "target_mem_fault": 49145856.0,
+        "gw_5xx_rate_base": 22.52,
+        "gw_5xx_rate_fault": 22.4,
+        "gw_req_rate_base": 344.12,
+        "gw_req_rate_fault": 342.1,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 12.0,
+        "ws_error_logs_fault": 0.0
+      },
+      {
+        "eid": "exp_scn_svc_crash_ai_cd3ed337",
+        "repetition": 2,
+        "target": "ai-service",
+        "fault_type": "SERVICE_CRASH",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 9,
+        "fault_windows": 4,
+        "baseline_windows": 5,
+        "target_avail_base": 1.0,
+        "target_avail_fault": 0.0,
+        "target_cpu_base": 1.54,
+        "target_cpu_fault": 1.1825,
+        "target_mem_base": 67115417.6,
+        "target_mem_fault": 50233344.0,
+        "gw_5xx_rate_base": 23.72,
+        "gw_5xx_rate_fault": 23.45,
+        "gw_req_rate_base": 363.4,
+        "gw_req_rate_fault": 361.7,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 16.0,
+        "ws_error_logs_fault": 0.0
+      }
+    ],
+    "SCN_SVC_CRASH_WEB": [
+      {
+        "eid": "exp_scn_svc_crash_web_2867ceed",
+        "repetition": 1,
+        "target": "web-service",
+        "fault_type": "SERVICE_CRASH",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 9,
+        "fault_windows": 4,
+        "baseline_windows": 5,
+        "target_avail_base": 0.8,
+        "target_avail_fault": 0.0,
+        "target_cpu_base": 0.0587,
+        "target_cpu_fault": 0.0006,
+        "target_mem_base": 26843545.6,
+        "target_mem_fault": 12582912.0,
+        "gw_5xx_rate_base": 13.84,
+        "gw_5xx_rate_fault": 11.95,
+        "gw_req_rate_base": 302.92,
+        "gw_req_rate_fault": 302.5,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 16.0,
+        "ws_error_logs_fault": 16.0
+      },
+      {
+        "eid": "exp_scn_svc_crash_web_829bb1a5",
+        "repetition": 2,
+        "target": "web-service",
+        "fault_type": "SERVICE_CRASH",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 9,
+        "fault_windows": 4,
+        "baseline_windows": 5,
+        "target_avail_base": 0.8,
+        "target_avail_fault": 0.25,
+        "target_cpu_base": 0.1742,
+        "target_cpu_fault": 0.0019,
+        "target_mem_base": 10066329.6,
+        "target_mem_fault": 6291456.0,
+        "gw_5xx_rate_base": 19.04,
+        "gw_5xx_rate_fault": 17.05,
+        "gw_req_rate_base": 321.44,
+        "gw_req_rate_fault": 321.45,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 20.0,
+        "ws_error_logs_fault": 20.0
+      }
+    ],
+    "SCN_TRAFFIC_BURST": [
+      {
+        "eid": "exp_scn_traffic_burst_63f34b90",
+        "repetition": 1,
+        "target": "api-gateway",
+        "fault_type": "TRAFFIC_OVERLOAD",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": 1.0,
+        "target_avail_fault": 1.0,
+        "target_cpu_base": 70.1323,
+        "target_cpu_fault": 69.8967,
+        "target_mem_base": 99614720.0,
+        "target_mem_fault": 97587200.0,
+        "gw_5xx_rate_base": 27.0,
+        "gw_5xx_rate_fault": 27.0,
+        "gw_req_rate_base": 543.8,
+        "gw_req_rate_fault": 536.4,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      },
+      {
+        "eid": "exp_scn_traffic_burst_28aa501d",
+        "repetition": 2,
+        "target": "api-gateway",
+        "fault_type": "TRAFFIC_OVERLOAD",
+        "status": "COMPLETED",
+        "quality_status": "ACCEPTED",
+        "total_windows": 7,
+        "fault_windows": 3,
+        "baseline_windows": 4,
+        "target_avail_base": 1.0,
+        "target_avail_fault": 1.0,
+        "target_cpu_base": 73.4783,
+        "target_cpu_fault": 73.2144,
+        "target_mem_base": 99153920.0,
+        "target_mem_fault": 100592298.6667,
+        "gw_5xx_rate_base": 27.0,
+        "gw_5xx_rate_fault": 27.0,
+        "gw_req_rate_base": 628.6,
+        "gw_req_rate_fault": 621.1333,
+        "gw_lat_base": 0.0,
+        "gw_lat_fault": 0.0,
+        "target_error_logs_fault": 0.0,
+        "ws_error_logs_fault": 0.0
+      }
+    ]
+  },
+  "baseline_variability": {
+    "gw_latency_mean": 0.0,
+    "gw_latency_std": 0.0,
+    "gw_latency_cv": "NaN",
+    "gw_req_rate_mean": 478.7,
+    "gw_req_rate_std": 140.97,
+    "gw_req_rate_cv": 0.2945
+  },
+  "feature_distributions": {
+    "availability": {
+      "baseline": {
+        "count": 192,
+        "mean": 0.9896,
+        "std": 0.1015,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "fault": {
+        "count": 126,
+        "mean": 0.881,
+        "std": 0.3238,
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "request_rate": {
+      "baseline": {
+        "count": 192,
+        "mean": 224.3635,
+        "std": 213.5493,
+        "min": 0.0,
+        "max": 714.0
+      },
+      "fault": {
+        "count": 126,
+        "mean": 188.3492,
+        "std": 181.7068,
+        "min": 0.0,
+        "max": 644.0
+      }
+    },
+    "http_5xx_rate": {
+      "baseline": {
+        "count": 192,
+        "mean": 8.3365,
+        "std": 11.2471,
+        "min": 0.0,
+        "max": 27.0
+      },
+      "fault": {
+        "count": 126,
+        "mean": 7.8175,
+        "std": 10.8471,
+        "min": 0.0,
+        "max": 27.0
+      }
+    },
+    "latency_seconds": {
+      "baseline": {
+        "count": 192,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fault": {
+        "count": 126,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "cpu_utilization": {
+      "baseline": {
+        "count": 192,
+        "mean": 23.3886,
+        "std": 30.2969,
+        "min": 0.0003,
+        "max": 77.9994
+      },
+      "fault": {
+        "count": 126,
+        "mean": 22.4456,
+        "std": 28.7799,
+        "min": 0.0,
+        "max": 74.0388
+      }
+    },
+    "process_memory_rss_bytes": {
+      "baseline": {
+        "count": 192,
+        "mean": 58257109.3333,
+        "std": 30489642.1565,
+        "min": 0.0,
+        "max": 116297728.0
+      },
+      "fault": {
+        "count": 126,
+        "mean": 56921299.3016,
+        "std": 32181208.7698,
+        "min": 0.0,
+        "max": 103870464.0
+      }
+    },
+    "error_log_count": {
+      "baseline": {
+        "count": 272,
+        "mean": 2.5184,
+        "std": 3.7729,
+        "min": 0.0,
+        "max": 14.0
+      },
+      "fault": {
+        "count": 180,
+        "mean": 2.8722,
+        "std": 4.0429,
+        "min": 0.0,
+        "max": 14.0
+      }
+    }
+  },
+  "totals": {
+    "episodes": 14,
+    "feature_rows": 452,
+    "label_rows": 452,
+    "anomalies": {
+      "0": 272,
+      "1": 180
+    },
+    "fault_types": {
+      "NORMAL": 272,
+      "SERVICE_CRASH": 64,
+      "CPU_OVERLOAD": 30,
+      "MEMORY_PRESSURE": 30,
+      "DATABASE_UNAVAILABLE": 32,
+      "TRAFFIC_OVERLOAD": 24
+    },
+    "rca": {
+      "NONE": 272,
+      "web-service": 32,
+      "ai-service": 32,
+      "dedicated-worker": 60,
+      "postgres": 32,
+      "api-gateway": 24
+    },
+    "empty_by_col": {
+      "availability": 134,
+      "request_rate": 134,
+      "http_5xx_rate": 134,
+      "latency_seconds": 134,
+      "cpu_utilization": 134,
+      "process_memory_rss_bytes": 134
+    },
+    "applicable": {
+      "0": 134,
+      "1": 318
+    },
+    "available": {
+      "0": 134,
+      "1": 318
+    },
+    "reasons": {
+      "NONE": 318,
+      "NO_PROMETHEUS_SCRAPE_JOB": 134
+    }
+  },
+  "splits": {
+    "version_tag": "v1.1.0-pilot14",
+    "split_algorithm": "deterministic_stratified_episode_partitioning",
+    "random_seed": 42,
+    "partition_policy": "Holdout by whole experiment_id. No window crosses partitions.",
+    "cross_validation_guidance": "GroupKFold may be applied during Phase 5 strictly as inner CV over the training partition.",
+    "total_experiments": 14,
+    "train_experiments": [
+      "exp_scn_cpu_stress_beb48121",
+      "exp_scn_db_outage_b45f3693",
+      "exp_scn_mem_pressure_b0759abb",
+      "exp_scn_normal_baseline_1fed4421",
+      "exp_scn_svc_crash_web_2867ceed",
+      "exp_scn_svc_crash_web_829bb1a5",
+      "exp_scn_svc_crash_ai_8cb5ef69",
+      "exp_scn_svc_crash_ai_cd3ed337",
+      "exp_scn_traffic_burst_63f34b90",
+      "exp_scn_traffic_burst_28aa501d"
+    ],
+    "val_experiments": [
+      "exp_scn_cpu_stress_3384cebe",
+      "exp_scn_db_outage_f37667d4"
+    ],
+    "test_experiments": [
+      "exp_scn_mem_pressure_1bbddc27",
+      "exp_scn_normal_baseline_725addd7"
+    ],
+    "partition_counts": {
+      "train": 10,
+      "val": 2,
+      "test": 2
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "exp_scn_mem_pressure_35cd4423",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_MEM_PRESSURE",
+  "fault_type": "MEMORY_PRESSURE",
+  "target_service": "dedicated-worker",
+  "expected_root_cause_service": "dedicated-worker",
+  "expected_affected_services": [
+    "dedicated-worker"
+  ],
+  "created_at_utc": "2026-10-16T11:51:43.664549+00:00",
+  "baseline_started_at_utc": "2026-10-16T11:51:45.113363+00:00",
+  "injection_requested_at_utc": "2026-10-16T11:51:55.674626+00:00",
+  "fault_started_at_utc": "2026-10-16T11:51:56.357989+00:00",
+  "fault_ended_at_utc": "2026-10-16T11:52:12.390350+00:00",
+  "post_fault_started_at_utc": "2026-10-16T11:52:12.390350+00:00",
+  "completed_at_utc": "2026-10-16T11:52:24.276830+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.797,
+  "config_hash": "62f184ad42547134",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "memory_limit_mb": 256,
+    "worker_container_name": "autoheal-stress-mem"
+  },
+  "status": "COMPLETED"
+}

@@ -1,0 +1,9 @@
+{
+  "version_tag": "v1.0.0",
+  "total_experiments": 1,
+  "train_experiments": [
+    "exp_scn_svc_crash_web_d94692da"
+  ],
+  "val_experiments": [],
+  "test_experiments": []
+}

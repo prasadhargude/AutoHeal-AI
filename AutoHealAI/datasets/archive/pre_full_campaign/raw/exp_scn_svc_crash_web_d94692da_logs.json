@@ -1,0 +1,104 @@
+{
+  "experiment_id": "exp_scn_svc_crash_web_d94692da",
+  "since_iso": "2026-10-16T08:06:22.485675+00:00",
+  "until_iso": "2026-10-16T08:07:35.887026+00:00",
+  "containers": {
+    "autoheal-api-gateway": {
+      "line_count": 0,
+      "error_count": 0,
+      "lines": []
+    },
+    "autoheal-web-service": {
+      "line_count": 24,
+      "error_count": 2,
+      "lines": [
+        "2026-10-16T08:06:43.804329530Z 2026-10-16T08:06:43.796Z  INFO [web-service,,] 1 --- [web-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete",
+        "2026-10-16T08:06:43.850976626Z 2026-10-16T08:06:43.850Z  INFO [web-service,,] 1 --- [web-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete",
+        "2026-10-16T08:07:11.069899578Z ",
+        "2026-10-16T08:07:11.069973443Z   .   ____          _            __ _ _",
+        "2026-10-16T08:07:11.069977838Z  /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\",
+        "2026-10-16T08:07:11.069980945Z ( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\",
+        "2026-10-16T08:07:11.069983948Z  \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )",
+        "2026-10-16T08:07:11.069986972Z   '  |____| .__|_| |_|_| |_\\__, | / / / /",
+        "2026-10-16T08:07:11.069990327Z  =========|_|==============|___/=/_/_/_/",
+        "2026-10-16T08:07:11.069993016Z ",
+        "2026-10-16T08:07:11.070327675Z  :: Spring Boot ::                (v4.1.1)",
+        "2026-10-16T08:07:11.070372217Z ",
+        "2026-10-16T08:07:11.250658951Z 2026-10-16T08:07:11.243Z  INFO [web-service,,] 1 --- [web-service] [           main] c.a.webservice.WebServiceApplication     : Starting WebServiceApplication v0.0.1-SNAPSHOT using Java 21.0.12.1 with PID 1 (/app/app.jar started by spring in /app)",
+        "2026-10-16T08:07:11.255251351Z 2026-10-16T08:07:11.254Z  INFO [web-service,,] 1 --- [web-service] [           main] c.a.webservice.WebServiceApplication     : No active profile set, falling back to 1 default profile: \"default\"",
+        "2026-10-16T08:07:13.160739429Z 2026-10-16T08:07:13.159Z  INFO [web-service,,] 1 --- [web-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)",
+        "2026-10-16T08:07:13.188707913Z 2026-10-16T08:07:13.188Z  INFO [web-service,,] 1 --- [web-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]",
+        "2026-10-16T08:07:13.188936964Z 2026-10-16T08:07:13.188Z  INFO [web-service,,] 1 --- [web-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]",
+        "2026-10-16T08:07:13.249135622Z 2026-10-16T08:07:13.248Z  INFO [web-service,,] 1 --- [web-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1815 ms",
+        "2026-10-16T08:07:14.116207654Z 2026-10-16T08:07:14.115Z  INFO [web-service,,] 1 --- [web-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'",
+        "2026-10-16T08:07:14.228347042Z 2026-10-16T08:07:14.227Z  INFO [web-service,,] 1 --- [web-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'",
+        "2026-10-16T08:07:14.240383416Z 2026-10-16T08:07:14.239Z  INFO [web-service,,] 1 --- [web-service] [           main] c.a.webservice.WebServiceApplication     : Started WebServiceApplication in 3.962 seconds (process running for 5.028)",
+        "2026-10-16T08:07:14.340668101Z 2026-10-16T08:07:14.339Z  INFO [web-service,,] 1 --- [web-service] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'",
+        "2026-10-16T08:07:14.341190068Z 2026-10-16T08:07:14.340Z  INFO [web-service,,] 1 --- [web-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'",
+        "2026-10-16T08:07:14.346077382Z 2026-10-16T08:07:14.345Z  INFO [web-service,,] 1 --- [web-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms"
+      ]
+    },
+    "autoheal-ai-service": {
+      "line_count": 22,
+      "error_count": 0,
+      "lines": [
+        "2026-10-16T08:06:24.971072702Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:28.904180762Z INFO:     127.0.0.1:57852 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:29.967797115Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:34.969584211Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:38.983398373Z INFO:     127.0.0.1:43850 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:39.967346825Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:44.970015241Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:49.096868824Z INFO:     127.0.0.1:35708 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:49.968340346Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:54.967470852Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:59.173222530Z INFO:     127.0.0.1:57878 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:06:59.964324592Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:04.964212243Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:09.269242888Z INFO:     127.0.0.1:47146 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:09.963621532Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:14.963985460Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:19.344119312Z INFO:     127.0.0.1:57470 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:19.964715218Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:24.964501944Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:29.447619678Z INFO:     127.0.0.1:51200 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:29.989921217Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T08:07:34.961835220Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK"
+      ]
+    },
+    "autoheal-postgres": {
+      "line_count": 24,
+      "error_count": 8,
+      "lines": [
+        "2026-10-16T08:06:22.694339995Z 2026-10-16 08:06:22.693 UTC [5086] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:06:22.694408600Z 2026-10-16 08:06:22.693 UTC [5086] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:06:22.694419261Z 2026-10-16 08:06:22.693 UTC [5086] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'baseline_started', '2026-10-16T08:06:22.485675+00:00', '{\"duration_seconds\": 20.0}'::jsonb);",
+        "2026-10-16T08:06:42.890973525Z 2026-10-16 08:06:42.890 UTC [5122] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:06:42.891103743Z 2026-10-16 08:06:42.890 UTC [5122] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:06:42.891143645Z 2026-10-16 08:06:42.890 UTC [5122] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'baseline_completed', '2026-10-16T08:06:42.731785+00:00', '{}'::jsonb);",
+        "2026-10-16T08:06:43.102964013Z 2026-10-16 08:06:43.102 UTC [5129] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:06:43.103007186Z 2026-10-16 08:06:43.102 UTC [5129] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:06:43.103012599Z 2026-10-16 08:06:43.102 UTC [5129] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'injection_requested', '2026-10-16T08:06:42.914835+00:00', '{\"target\": \"web-service\"}'::jsonb);",
+        "2026-10-16T08:06:44.668893386Z 2026-10-16 08:06:44.668 UTC [5136] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:06:44.668943151Z 2026-10-16 08:06:44.668 UTC [5136] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:06:44.668948917Z 2026-10-16 08:06:44.668 UTC [5136] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'fault_confirmed_active', '2026-10-16T08:06:44.496050+00:00', '{}'::jsonb);",
+        "2026-10-16T08:07:09.434617816Z 2026-10-16 08:07:09.434 UTC [5180] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:07:09.434689821Z 2026-10-16 08:07:09.434 UTC [5180] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:07:09.434697684Z 2026-10-16 08:07:09.434 UTC [5180] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'fault_confirmed_ended', '2026-10-16T08:07:09.263487+00:00', '{\"observed_duration_seconds\": 24.766}'::jsonb);",
+        "2026-10-16T08:07:09.650781179Z 2026-10-16 08:07:09.650 UTC [5187] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:07:09.650836164Z 2026-10-16 08:07:09.650 UTC [5187] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:07:09.650841052Z 2026-10-16 08:07:09.650 UTC [5187] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'post_fault_started', '2026-10-16T08:07:09.470128+00:00', '{\"observation_seconds\": 20.0}'::jsonb);",
+        "2026-10-16T08:07:15.484697403Z 2026-10-16 08:07:15.484 UTC [5202] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:07:15.484763633Z 2026-10-16 08:07:15.484 UTC [5202] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:07:15.484769229Z 2026-10-16 08:07:15.484 UTC [5202] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'cleanup_verified', '2026-10-16T08:07:15.289801+00:00', '{}'::jsonb);",
+        "2026-10-16T08:07:35.696570247Z 2026-10-16 08:07:35.696 UTC [5237] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T08:07:35.696679647Z 2026-10-16 08:07:35.696 UTC [5237] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_web_d94692da) is not present in table \"experiments\".",
+        "2026-10-16T08:07:35.696694774Z 2026-10-16 08:07:35.696 UTC [5237] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_web_d94692da', 'post_fault_completed', '2026-10-16T08:07:35.515044+00:00', '{}'::jsonb);"
+      ]
+    }
+  },
+  "summary": {
+    "total_lines": 70,
+    "error_lines": 10
+  }
+}

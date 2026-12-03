@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: autoheal-lab
+  labels:
+    name: autoheal-lab
+    environment: test
+    app.kubernetes.io/part-of: autoheal-ai
+    app.kubernetes.io/managed-by: autoheal-controller

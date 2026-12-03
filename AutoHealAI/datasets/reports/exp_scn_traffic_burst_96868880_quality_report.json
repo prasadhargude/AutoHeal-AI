@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_traffic_burst_96868880",
+  "scenario_id": "SCN_TRAFFIC_BURST",
+  "fault_type": "TRAFFIC_OVERLOAD",
+  "target_service": "api-gateway",
+  "expected_root_cause_service": "api-gateway",
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 28,
+  "total_label_rows": 28,
+  "window_count": 7,
+  "phase_distribution": {
+    "BASELINE": 8,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 12,
+    "POST_FAULT": 8
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_traffic_burst_96868880_features.csv",
+    "features_sha256": "1b2522043b2206a80d8898ad2881c19a840e1508ea96974974c8e5681e73fbfc",
+    "labels_csv": "datasets\\processed\\exp_scn_traffic_burst_96868880_labels.csv",
+    "labels_sha256": "504c36b79d96a78c155cfc2e9598116c67d94bb906a84cffe2aafff4457412ed"
+  }
+}

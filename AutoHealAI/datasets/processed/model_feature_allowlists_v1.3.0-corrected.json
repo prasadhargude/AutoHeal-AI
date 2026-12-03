@@ -1,0 +1,88 @@
+{
+  "version_tag": "v1.3.0-corrected",
+  "universal_feature_pool": [
+    "availability",
+    "request_rate",
+    "http_5xx_rate",
+    "latency_seconds",
+    "cpu_utilization",
+    "process_memory_rss_bytes",
+    "trace_span_count",
+    "error_log_count"
+  ],
+  "documented_exclusions": {
+    "latency_seconds": "Zero variance (0.0000s) due to sub-millisecond local Docker bridge networking; causes division by zero in variance scaling.",
+    "TRAFFIC_OVERLOAD_Task_B": "Included in Task A (Binary Anomaly Detection) due to observable traffic surges (+367% req/s, +270% CPU), but excluded from Task B (Multi-class Fault Classification) active targets because it lacks component failure signatures (no 5xx errors or process crashes) and represents external load rather than internal component fault.",
+    "dedicated-worker_Task_C": "Uninstrumented internal worker lacking Prometheus scrape target (NO_PROMETHEUS_SCRAPE_JOB); excluded from Task C candidate ranking to prevent unsupported predictions."
+  },
+  "models": {
+    "task_a_anomaly_detection": {
+      "model_type": "Binary Incident Anomaly Detector",
+      "target_column": "system_is_anomaly",
+      "alias_column": "is_anomaly",
+      "traffic_overload_included": true,
+      "dataset_format": "consolidated_system_windows or consolidated_features",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "applicable_services": [
+        "api-gateway",
+        "web-service",
+        "ai-service"
+      ]
+    },
+    "task_b_fault_classification": {
+      "model_type": "Multi-Class Fault Classifier",
+      "target_column": "fault_type",
+      "traffic_overload_included": false,
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "active_classes": [
+        "NORMAL",
+        "SERVICE_CRASH",
+        "DATABASE_UNAVAILABLE"
+      ],
+      "tier2_classes": [
+        "TRAFFIC_OVERLOAD",
+        "CPU_STRESS",
+        "MEMORY_PRESSURE"
+      ]
+    },
+    "task_c_candidate_ranking": {
+      "model_type": "Candidate Root-Cause Ranker / Localization",
+      "candidate_target_column": "is_root_cause",
+      "incident_target_column": "root_cause_service",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "candidate_services": [
+        "api-gateway",
+        "web-service",
+        "ai-service",
+        "postgres"
+      ],
+      "excluded_candidate_services": [
+        "dedicated-worker"
+      ]
+    }
+  }
+}

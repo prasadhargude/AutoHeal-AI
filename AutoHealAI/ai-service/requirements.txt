@@ -1,0 +1,26 @@
+fastapi==0.143.2
+uvicorn[standard]==0.54.0
+pydantic==2.14.1
+httpx==0.28.1
+
+# --- Prometheus Metrics ---
+prometheus-client==0.26.0
+prometheus-fastapi-instrumentator==8.1.0
+
+# --- OpenTelemetry Distributed Tracing ---
+opentelemetry-api==1.45.1
+opentelemetry-sdk==1.45.1
+opentelemetry-instrumentation-fastapi==0.66b1
+opentelemetry-exporter-otlp-proto-http==1.45.1
+
+# --- Machine Learning Pipeline ---
+scikit-learn==1.9.1
+numpy==2.5.4
+scipy==1.18.1
+joblib==1.6.0
+xgboost==3.4.1
+
+# --- PDF Incident Reporting ---
+reportlab>=5.0.0
+pillow>=9.0.0
+

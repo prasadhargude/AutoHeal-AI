@@ -1,0 +1,112 @@
+{
+  "dataset_version": "v1.2.0-full",
+  "total_episodes": 140,
+  "episodes_per_scenario": {
+    "SCN_CPU_STRESS": 20,
+    "SCN_DB_OUTAGE": 20,
+    "SCN_MEM_PRESSURE": 20,
+    "SCN_NORMAL_BASELINE": 20,
+    "SCN_SVC_CRASH_AI": 20,
+    "SCN_SVC_CRASH_WEB": 20,
+    "SCN_TRAFFIC_BURST": 20
+  },
+  "total_feature_rows": 4552,
+  "total_label_rows": 4552,
+  "row_reconciliation": {
+    "formula": "sum(unique_windows * service_count)",
+    "calculated_rows": 4552,
+    "actual_rows": 4552,
+    "status": "EXACT_MATCH"
+  },
+  "hashes": {
+    "features_csv": "fa9d9198b50771a895dd0bc741747acfb8f9e33b11e5160502200b5055672543",
+    "labels_csv": "a9842bfd59883fd12d203624b3bb53ff596966737ac8f00d4367149475559b0c",
+    "splits_json": "3eece2385b937dde7de51534a825bd26ba622cf69cd851b7c09c29732ef18f57",
+    "report_json": "d2138d3bae53253a2b193a8e66276aab45911d885ab1e441661a3903eceb85c8"
+  },
+  "key_uniqueness": {
+    "composite_key": [
+      "experiment_id",
+      "window_index",
+      "service_name"
+    ],
+    "duplicates": 0,
+    "feature_label_alignment": "100%_BIJECTION"
+  },
+  "leakage_audit": {
+    "forbidden_columns_found": 0,
+    "status": "ZERO_LEAKAGE"
+  },
+  "partitions": {
+    "algorithm": "deterministic_stratified_episode_partitioning",
+    "seed": 42,
+    "train_count": 98,
+    "val_count": 21,
+    "test_count": 21,
+    "disjoint": true,
+    "train_classes": {
+      "SCN_SVC_CRASH_AI": 16,
+      "SCN_MEM_PRESSURE": 14,
+      "SCN_NORMAL_BASELINE": 14,
+      "SCN_TRAFFIC_BURST": 14,
+      "SCN_DB_OUTAGE": 14,
+      "SCN_CPU_STRESS": 14,
+      "SCN_SVC_CRASH_WEB": 12
+    },
+    "val_classes": {
+      "SCN_TRAFFIC_BURST": 3,
+      "SCN_MEM_PRESSURE": 3,
+      "SCN_SVC_CRASH_AI": 2,
+      "SCN_NORMAL_BASELINE": 3,
+      "SCN_CPU_STRESS": 3,
+      "SCN_SVC_CRASH_WEB": 4,
+      "SCN_DB_OUTAGE": 3
+    },
+    "test_classes": {
+      "SCN_MEM_PRESSURE": 3,
+      "SCN_CPU_STRESS": 3,
+      "SCN_TRAFFIC_BURST": 3,
+      "SCN_SVC_CRASH_WEB": 4,
+      "SCN_NORMAL_BASELINE": 3,
+      "SCN_DB_OUTAGE": 3,
+      "SCN_SVC_CRASH_AI": 2
+    }
+  },
+  "allowlists": {
+    "model_1_anomaly_detection": [
+      "availability",
+      "request_rate",
+      "http_5xx_rate",
+      "cpu_utilization",
+      "process_memory_rss_bytes",
+      "trace_span_count",
+      "error_log_count"
+    ],
+    "model_2_fault_classification": [
+      "availability",
+      "request_rate",
+      "http_5xx_rate",
+      "cpu_utilization",
+      "process_memory_rss_bytes",
+      "trace_span_count",
+      "error_log_count"
+    ],
+    "model_3_root_cause_localization": [
+      "availability",
+      "request_rate",
+      "http_5xx_rate",
+      "cpu_utilization",
+      "process_memory_rss_bytes",
+      "trace_span_count",
+      "error_log_count"
+    ],
+    "excluded_features": [
+      "latency_seconds"
+    ],
+    "excluded_fault_classes": [
+      "TRAFFIC_OVERLOAD",
+      "CPU_OVERLOAD",
+      "MEMORY_PRESSURE"
+    ]
+  }
+}

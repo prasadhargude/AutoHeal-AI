@@ -1,0 +1,98 @@
+{
+  "experiment_id": "exp_scn_svc_crash_ai_ba15ee26",
+  "since_iso": "2026-10-16T09:16:58.159929+00:00",
+  "until_iso": "2026-10-16T09:17:43.012290+00:00",
+  "containers": {
+    "autoheal-api-gateway": {
+      "line_count": 0,
+      "error_count": 0,
+      "lines": []
+    },
+    "autoheal-web-service": {
+      "line_count": 0,
+      "error_count": 0,
+      "lines": []
+    },
+    "autoheal-ai-service": {
+      "line_count": 41,
+      "error_count": 3,
+      "lines": [
+        "2026-10-16T09:16:58.179359977Z INFO:     127.0.0.1:53958 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:16:59.210835379Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:16:59.578413574Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:00.292838749Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:01.370941090Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:02.443544908Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:03.541854068Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:04.579762793Z INFO:     172.19.0.6:58940 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:04.642655150Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:05.731649366Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:06.808270458Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:07.902053307Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:08.259726309Z INFO:     127.0.0.1:55892 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:09.003441674Z INFO:     172.19.0.10:55994 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:28.780510648Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:29.577614943Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:29.831577624Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:30.901376307Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:31.509285258Z INFO:     127.0.0.1:58266 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:31.997373417Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:33.050533184Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:34.130435719Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:34.574187709Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:35.223658628Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:36.278058823Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:37.341497716Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:38.415899960Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:39.478644818Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:39.574198929Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:40.525804358Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:41.611133531Z INFO:     127.0.0.1:40892 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:41.617898793Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:42.679783302Z INFO:     172.19.0.10:45558 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:17:09.283345995Z INFO:     Shutting down",
+        "2026-10-16T09:17:09.385160653Z INFO:     Waiting for application shutdown.",
+        "2026-10-16T09:17:09.407697192Z INFO:     Application shutdown complete.",
+        "2026-10-16T09:17:09.409565332Z INFO:     Finished server process [1]",
+        "2026-10-16T09:17:28.161625576Z INFO:     Started server process [1]",
+        "2026-10-16T09:17:28.161716846Z INFO:     Waiting for application startup.",
+        "2026-10-16T09:17:28.162488963Z INFO:     Application startup complete.",
+        "2026-10-16T09:17:28.164892795Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)"
+      ]
+    },
+    "autoheal-postgres": {
+      "line_count": 24,
+      "error_count": 8,
+      "lines": [
+        "2026-10-16T09:16:58.341337994Z 2026-10-16 09:16:58.340 UTC [2159] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:16:58.341387255Z 2026-10-16 09:16:58.340 UTC [2159] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:16:58.341391345Z 2026-10-16 09:16:58.340 UTC [2159] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'baseline_started', '2026-10-16T09:16:58.160552+00:00', '{\"duration_seconds\": 10.0}'::jsonb);",
+        "2026-10-16T09:17:08.568789089Z 2026-10-16 09:17:08.568 UTC [2182] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:08.568822839Z 2026-10-16 09:17:08.568 UTC [2182] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:08.568826587Z 2026-10-16 09:17:08.568 UTC [2182] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'baseline_completed', '2026-10-16T09:17:08.366147+00:00', '{}'::jsonb);",
+        "2026-10-16T09:17:08.771947830Z 2026-10-16 09:17:08.771 UTC [2189] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:08.771971851Z 2026-10-16 09:17:08.771 UTC [2189] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:08.771974982Z 2026-10-16 09:17:08.771 UTC [2189] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'injection_requested', '2026-10-16T09:17:08.602348+00:00', '{\"target\": \"ai-service\"}'::jsonb);",
+        "2026-10-16T09:17:10.740647088Z 2026-10-16 09:17:10.740 UTC [2204] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:10.740688602Z 2026-10-16 09:17:10.740 UTC [2204] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:10.740691235Z 2026-10-16 09:17:10.740 UTC [2204] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'fault_confirmed_active', '2026-10-16T09:17:10.596712+00:00', '{}'::jsonb);",
+        "2026-10-16T09:17:26.694610110Z 2026-10-16 09:17:26.694 UTC [2232] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:26.694704084Z 2026-10-16 09:17:26.694 UTC [2232] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:26.694720417Z 2026-10-16 09:17:26.694 UTC [2232] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'fault_confirmed_ended', '2026-10-16T09:17:26.489588+00:00', '{\"observed_duration_seconds\": 15.891}'::jsonb);",
+        "2026-10-16T09:17:26.902812531Z 2026-10-16 09:17:26.902 UTC [2239] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:26.902869974Z 2026-10-16 09:17:26.902 UTC [2239] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:26.902876294Z 2026-10-16 09:17:26.902 UTC [2239] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'post_fault_started', '2026-10-16T09:17:26.724160+00:00', '{\"observation_seconds\": 10.0}'::jsonb);",
+        "2026-10-16T09:17:32.743368012Z 2026-10-16 09:17:32.743 UTC [2253] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:32.743400012Z 2026-10-16 09:17:32.743 UTC [2253] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:32.743402820Z 2026-10-16 09:17:32.743 UTC [2253] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'cleanup_verified', '2026-10-16T09:17:32.585123+00:00', '{}'::jsonb);",
+        "2026-10-16T09:17:42.984643289Z 2026-10-16 09:17:42.984 UTC [2274] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:17:42.984714690Z 2026-10-16 09:17:42.984 UTC [2274] DETAIL:  Key (experiment_id)=(exp_scn_svc_crash_ai_ba15ee26) is not present in table \"experiments\".",
+        "2026-10-16T09:17:42.984722874Z 2026-10-16 09:17:42.984 UTC [2274] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_svc_crash_ai_ba15ee26', 'post_fault_completed', '2026-10-16T09:17:42.779075+00:00', '{}'::jsonb);"
+      ]
+    }
+  },
+  "summary": {
+    "total_lines": 65,
+    "error_lines": 11
+  }
+}

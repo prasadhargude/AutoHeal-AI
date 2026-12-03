@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_svc_crash_ai_91f812a1",
+  "scenario_id": "SCN_SVC_CRASH_AI",
+  "fault_type": "SERVICE_CRASH",
+  "target_service": "ai-service",
+  "expected_root_cause_service": "ai-service",
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 36,
+  "total_label_rows": 36,
+  "window_count": 9,
+  "phase_distribution": {
+    "BASELINE": 8,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 16,
+    "POST_FAULT": 12
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_svc_crash_ai_91f812a1_features.csv",
+    "features_sha256": "0663c65d05c07324093ee7a926a1c8648e268f5a1470f73d22d689f001b438b4",
+    "labels_csv": "datasets\\processed\\exp_scn_svc_crash_ai_91f812a1_labels.csv",
+    "labels_sha256": "32273686a6c6367f3beac11e8f68cf2bec8281801711d67daafed589b1098a0a"
+  }
+}

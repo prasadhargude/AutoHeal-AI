@@ -1,0 +1,33 @@
+{
+  "version_tag": "v1.1.0-pilot14",
+  "split_algorithm": "deterministic_stratified_episode_partitioning",
+  "random_seed": 42,
+  "partition_policy": "Holdout by whole experiment_id. No window crosses partitions.",
+  "cross_validation_guidance": "GroupKFold may be applied during Phase 5 strictly as inner CV over the training partition.",
+  "total_experiments": 14,
+  "train_experiments": [
+    "exp_scn_cpu_stress_beb48121",
+    "exp_scn_db_outage_b45f3693",
+    "exp_scn_mem_pressure_b0759abb",
+    "exp_scn_normal_baseline_1fed4421",
+    "exp_scn_svc_crash_web_2867ceed",
+    "exp_scn_svc_crash_web_829bb1a5",
+    "exp_scn_svc_crash_ai_8cb5ef69",
+    "exp_scn_svc_crash_ai_cd3ed337",
+    "exp_scn_traffic_burst_63f34b90",
+    "exp_scn_traffic_burst_28aa501d"
+  ],
+  "val_experiments": [
+    "exp_scn_cpu_stress_3384cebe",
+    "exp_scn_db_outage_f37667d4"
+  ],
+  "test_experiments": [
+    "exp_scn_mem_pressure_1bbddc27",
+    "exp_scn_normal_baseline_725addd7"
+  ],
+  "partition_counts": {
+    "train": 10,
+    "val": 2,
+    "test": 2
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentManifest",
+  "description": "Complete ground-truth manifest for an experiment run.",
+  "type": "object",
+  "properties": {
+    "experiment_id": { "type": "string" },
+    "schema_version": { "type": "string", "default": "1.0.0" },
+    "scenario_id": { "type": "string" },
+    "fault_type": { "type": "string" },
+    "target_service": { "type": "string" },
+    "expected_root_cause_service": { "type": "string" },
+    "expected_affected_services": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "baseline_started_at_utc": { "type": ["string", "null"] },
+    "injection_requested_at_utc": { "type": ["string", "null"] },
+    "fault_started_at_utc": { "type": ["string", "null"] },
+    "fault_ended_at_utc": { "type": ["string", "null"] },
+    "post_fault_started_at_utc": { "type": ["string", "null"] },
+    "completed_at_utc": { "type": ["string", "null"] },
+    "configured_duration_seconds": { "type": "number" },
+    "observed_duration_seconds": { "type": ["number", "null"] },
+    "config_hash": { "type": "string" },
+    "code_revision": { "type": ["string", "null"] },
+    "injection_succeeded": { "type": "boolean" },
+    "impact_observed": { "type": "boolean" },
+    "cleanup_succeeded": { "type": "boolean" },
+    "telemetry_complete": { "type": "boolean" },
+    "quality_status": {
+      "type": "string",
+      "enum": ["PENDING", "ACCEPTED", "ACCEPTED_WITH_WARNINGS", "REJECTED", "INCOMPLETE", "CLEANUP_REQUIRED"]
+    },
+    "quality_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "parameters": { "type": "object" },
+    "status": { "type": "string" }
+  },
+  "required": [
+    "experiment_id",
+    "scenario_id",
+    "fault_type",
+    "target_service",
+    "expected_root_cause_service",
+    "created_at_utc",
+    "configured_duration_seconds",
+    "config_hash"
+  ]
+}

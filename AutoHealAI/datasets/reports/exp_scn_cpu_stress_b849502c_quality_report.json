@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_cpu_stress_b849502c",
+  "scenario_id": "SCN_CPU_STRESS",
+  "fault_type": "CPU_OVERLOAD",
+  "target_service": "dedicated-worker",
+  "expected_root_cause_service": "dedicated-worker",
+  "quality_status": "REJECTED",
+  "quality_reasons": [
+    "No measurable telemetry impact observed during active fault period"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": false,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 35,
+  "total_label_rows": 35,
+  "window_count": 7,
+  "phase_distribution": {
+    "BASELINE": 10,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 15,
+    "POST_FAULT": 10
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_cpu_stress_b849502c_features.csv",
+    "features_sha256": "8f9064223890d2106ff7f9d65c6f8e300e0a4b642fa6cdbf5634e9cf8f0292b1",
+    "labels_csv": "datasets\\processed\\exp_scn_cpu_stress_b849502c_labels.csv",
+    "labels_sha256": "a15ceca6125672b41856b5b25b2d0ae990e24ed50dbd6f35a6c4114cf4c14876"
+  }
+}

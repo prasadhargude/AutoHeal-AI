@@ -1,0 +1,37 @@
+{
+  "experiment_id": "exp_scn_traffic_burst_04195c42",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_TRAFFIC_BURST",
+  "fault_type": "TRAFFIC_OVERLOAD",
+  "target_service": "api-gateway",
+  "expected_root_cause_service": "api-gateway",
+  "expected_affected_services": [
+    "api-gateway",
+    "web-service"
+  ],
+  "created_at_utc": "2026-10-16T12:51:10.063834+00:00",
+  "baseline_started_at_utc": "2026-10-16T12:51:11.293051+00:00",
+  "injection_requested_at_utc": "2026-10-16T12:51:21.790344+00:00",
+  "fault_started_at_utc": "2026-10-16T12:51:22.031897+00:00",
+  "fault_ended_at_utc": "2026-10-16T12:51:37.527304+00:00",
+  "post_fault_started_at_utc": "2026-10-16T12:51:37.527304+00:00",
+  "completed_at_utc": "2026-10-16T12:51:49.336873+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.234,
+  "config_hash": "db80d6ca03a37f20",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "target_url": "http://localhost:3000/api/web/health",
+    "requests_per_second": 20,
+    "concurrency": 4
+  },
+  "status": "COMPLETED"
+}

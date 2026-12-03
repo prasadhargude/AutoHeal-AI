@@ -1,0 +1,100 @@
+{
+  "version_tag": "v1.3.0-corrected",
+  "total_experiments_consolidated": 140,
+  "total_feature_rows": 4552,
+  "total_label_rows": 4552,
+  "total_system_window_rows": 1068,
+  "class_balance": {
+    "anomaly_detection_binary": {
+      "0": 2675,
+      "1": 1877
+    },
+    "fault_classification_multiclass": {
+      "NORMAL": 2675,
+      "CPU_OVERLOAD": 300,
+      "DATABASE_UNAVAILABLE": 288,
+      "MEMORY_PRESSURE": 310,
+      "SERVICE_CRASH": 739,
+      "TRAFFIC_OVERLOAD": 240
+    },
+    "root_cause_localization": {
+      "NONE": 2675,
+      "dedicated-worker": 610,
+      "postgres": 288,
+      "ai-service": 327,
+      "web-service": 412,
+      "api-gateway": 240
+    },
+    "candidate_ranking_binary": {
+      "0": 4097,
+      "1": 455
+    },
+    "candidate_service_breakdown": {
+      "api-gateway": {
+        "total_rows": 1068,
+        "is_root_cause_1": 60,
+        "is_root_cause_0": 1008,
+        "service_is_anomaly_1": 221,
+        "service_is_anomaly_0": 847
+      },
+      "web-service": {
+        "total_rows": 1068,
+        "is_root_cause_1": 114,
+        "is_root_cause_0": 954,
+        "service_is_anomaly_1": 246,
+        "service_is_anomaly_0": 822
+      },
+      "ai-service": {
+        "total_rows": 1068,
+        "is_root_cause_1": 87,
+        "is_root_cause_0": 981,
+        "service_is_anomaly_1": 87,
+        "service_is_anomaly_0": 981
+      },
+      "postgres": {
+        "total_rows": 1068,
+        "is_root_cause_1": 72,
+        "is_root_cause_0": 996,
+        "service_is_anomaly_1": 72,
+        "service_is_anomaly_0": 996
+      },
+      "dedicated-worker": {
+        "total_rows": 280,
+        "is_root_cause_1": 122,
+        "is_root_cause_0": 158,
+        "service_is_anomaly_1": 122,
+        "service_is_anomaly_0": 158
+      }
+    }
+  },
+  "missingness_analysis": {
+    "availability": 1348,
+    "request_rate": 1348,
+    "http_5xx_rate": 1348,
+    "latency_seconds": 1348,
+    "cpu_utilization": 1380,
+    "process_memory_rss_bytes": 1348
+  },
+  "episode_splits": {
+    "algorithm": "deterministic_stratified_episode_partitioning",
+    "seed": 42,
+    "train_count": 98,
+    "val_count": 21,
+    "test_count": 21,
+    "splits_file": "datasets\\processed\\episode_splits_v1.3.0-corrected.json"
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\consolidated_features_v1.3.0-corrected.csv",
+    "features_sha256": "e61759f453f3929fddfcafccc03761bbe18d7fbe5e7741b3741b8fd1085616be",
+    "labels_csv": "datasets\\processed\\consolidated_labels_v1.3.0-corrected.csv",
+    "labels_sha256": "63e286d610d5112401c1136d0682e09040865c5c00d976fd53033c80b162a4ae",
+    "system_windows_csv": "datasets\\processed\\consolidated_system_windows_v1.3.0-corrected.csv",
+    "system_windows_sha256": "f5169c0084a23c6f0aeefa6d1c20dac910502e4ff8772b0ea80ad2561f5a6d3a",
+    "episode_splits_json": "datasets\\processed\\episode_splits_v1.3.0-corrected.json",
+    "episode_splits_sha256": "7f849c86b6199056a0e4338f9b69723e18ef0a726491734fc2230905c9ea2d54",
+    "allowlists_json": "datasets\\processed\\model_feature_allowlists_v1.3.0-corrected.json",
+    "allowlists_sha256": "52c1db1b306a27ade26ad2f3edf293bcf98f14c1a31e8da7d3dec49e1f595fcf",
+    "lineage_json": "datasets\\manifests\\dataset_lineage_v1.3.0-corrected.json",
+    "lineage_sha256": "e03e160c6e9d12ef2762c9ec8a7d1913f16129258b70f6bb884de9fcffa01819"
+  }
+}

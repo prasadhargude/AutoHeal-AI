@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp_scn_cpu_stress_eeadc2c0",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_CPU_STRESS",
+  "fault_type": "CPU_OVERLOAD",
+  "target_service": "dedicated-worker",
+  "expected_root_cause_service": "dedicated-worker",
+  "expected_affected_services": [
+    "dedicated-worker"
+  ],
+  "created_at_utc": "2026-10-16T11:44:17.175658+00:00",
+  "baseline_started_at_utc": "2026-10-16T11:44:18.123464+00:00",
+  "injection_requested_at_utc": "2026-10-16T11:44:28.524696+00:00",
+  "fault_started_at_utc": "2026-10-16T11:44:29.198870+00:00",
+  "fault_ended_at_utc": "2026-10-16T11:44:44.742684+00:00",
+  "post_fault_started_at_utc": "2026-10-16T11:44:44.742684+00:00",
+  "completed_at_utc": "2026-10-16T11:44:56.401798+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.297,
+  "config_hash": "465b92350de1335e",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": false,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "REJECTED",
+  "quality_reasons": [
+    "No measurable telemetry impact observed during active fault period"
+  ],
+  "parameters": {
+    "cpu_cores": 1,
+    "load_percentage": 80,
+    "worker_container_name": "autoheal-stress-cpu"
+  },
+  "status": "COMPLETED"
+}

@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp_scn_db_outage_7b0d77e7",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_DB_OUTAGE",
+  "fault_type": "DATABASE_UNAVAILABLE",
+  "target_service": "postgres",
+  "expected_root_cause_service": "postgres",
+  "expected_affected_services": [
+    "postgres",
+    "web-service"
+  ],
+  "created_at_utc": "2026-10-16T12:05:15.442164+00:00",
+  "baseline_started_at_utc": "2026-10-16T12:05:17.236149+00:00",
+  "injection_requested_at_utc": "2026-10-16T12:05:27.747325+00:00",
+  "fault_started_at_utc": "2026-10-16T12:05:28.870719+00:00",
+  "fault_ended_at_utc": "2026-10-16T12:05:45.002106+00:00",
+  "post_fault_started_at_utc": "2026-10-16T12:05:45.002106+00:00",
+  "completed_at_utc": "2026-10-16T12:05:57.195796+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.891,
+  "config_hash": "a9385b05753f6795",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "stop_timeout_seconds": 5,
+    "container_name": "autoheal-postgres"
+  },
+  "status": "COMPLETED"
+}

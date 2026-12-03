@@ -1,0 +1,21 @@
+{
+  "campaign_start_utc": "2026-10-16T13:20:01.042489+00:00",
+  "last_updated_utc": "2026-10-16T13:20:59.441608+00:00",
+  "total_planned": 1,
+  "completed_count": 1,
+  "successful_count": 1,
+  "runs": [
+    {
+      "experiment_id": "exp_scn_svc_crash_web_750a53b3",
+      "scenario_id": "SCN_SVC_CRASH_WEB",
+      "repetition": 1,
+      "fault_type": "SERVICE_CRASH",
+      "target_service": "web-service",
+      "status": "COMPLETED",
+      "quality_status": "ACCEPTED",
+      "injection_succeeded": true,
+      "impact_observed": true,
+      "cleanup_succeeded": true
+    }
+  ]
+}

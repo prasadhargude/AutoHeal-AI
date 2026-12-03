@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp_scn_cpu_stress_7dcd921e",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_CPU_STRESS",
+  "fault_type": "CPU_OVERLOAD",
+  "target_service": "dedicated-worker",
+  "expected_root_cause_service": "dedicated-worker",
+  "expected_affected_services": [
+    "dedicated-worker"
+  ],
+  "created_at_utc": "2026-10-16T11:30:44.866134+00:00",
+  "baseline_started_at_utc": "2026-10-16T11:30:45.872427+00:00",
+  "injection_requested_at_utc": "2026-10-16T11:30:56.319615+00:00",
+  "fault_started_at_utc": "2026-10-16T11:30:57.001209+00:00",
+  "fault_ended_at_utc": "2026-10-16T11:31:12.572969+00:00",
+  "post_fault_started_at_utc": "2026-10-16T11:31:12.572969+00:00",
+  "completed_at_utc": "2026-10-16T11:31:24.318907+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.359,
+  "config_hash": "720563e7d00ebf5d",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "cpu_cores": 1,
+    "load_percentage": 80,
+    "worker_container_name": "autoheal-stress-cpu"
+  },
+  "status": "COMPLETED"
+}

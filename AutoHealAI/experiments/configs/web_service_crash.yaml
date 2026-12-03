@@ -1,0 +1,22 @@
+experiment_config_version: "1.0.0"
+scenario_id: "SCN_SVC_CRASH_WEB"
+fault_type: "SERVICE_CRASH"
+target_service: "web-service"
+expected_root_cause_service: "web-service"
+expected_affected_services:
+  - "api-gateway"
+  - "web-service"
+duration_seconds: 15.0
+baseline_duration_seconds: 10.0
+post_fault_observation_seconds: 10.0
+fault_parameters:
+  stop_timeout_seconds: 5
+  health_endpoint: "http://localhost:8080/health"
+telemetry_sources:
+  - "prometheus"
+  - "tempo"
+  - "logs"
+health_check_targets:
+  - "http://localhost:3000/api/web/health"
+random_seed: 42
+safety_profile: "LOCAL_DEV_ONLY"

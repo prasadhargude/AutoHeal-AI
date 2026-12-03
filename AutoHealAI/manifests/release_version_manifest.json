@@ -1,0 +1,86 @@
+{
+  "release_version": "v1.0.0-final",
+  "project_title": "Autonomous Web Application Recovery System Using AI-Based Fault Diagnosis",
+  "phase": "Phase 20: SRE Operations Platform, Acceptance & Handover",
+  "git_state": {
+    "branch": "main",
+    "repository_root": "C:\\WT_EDI\\AutoHeal-AI",
+    "base_commit": "1cf073c",
+    "legacy_nested_head_commit": "2f66070",
+    "git_tag_created": true,
+    "git_tag_status": "v1.0.0-final local annotated release tag created after flattening AutoHealAI onto main cleanly"
+  },
+  "timestamp_utc": "2026-12-03T18:05:00Z",
+  "core_manifest": {
+    "docker_compose": "docker-compose.yml",
+    "kubernetes_manifests": "k8s/kustomization.yaml",
+    "database_migrations": [
+      "database/migrations/V1__initial_schema.sql",
+      "database/migrations/V2__experiment_ground_truth.sql",
+      "database/migrations/V3__phase17_actions_verifications_kb.sql"
+    ],
+    "runtime_knowledge_base": "data/incident_knowledge_base.jsonl",
+    "frontend_bundle": {
+      "index_html": "frontend/dist/index.html",
+      "js_bundle": "frontend/dist/assets/index-DtjoTlwx.js",
+      "css_bundle": "frontend/dist/assets/index-BYgW3RHr.css"
+    },
+    "model_artifacts": {
+      "manifest": "models/model_integrity_manifest.json",
+      "model_card": "models/MODEL_CARD.md",
+      "task_a_anomaly_detection": "models/anomaly_detection/v1.0.0/model.joblib",
+      "task_b_fault_classification": "models/fault_classification/v1.0.0/model.joblib",
+      "task_c_root_cause_ranking": "models/root_cause_ranking/v1.0.0/model.joblib",
+      "task_c_architecture_note": "Dependency-aware RandomForestClassifier ranker (non-GNN); uncalibrated ranker scores"
+    },
+    "dataset_artifacts": {
+      "master_dataset": "datasets/processed/consolidated_system_windows_v1.4.0-ml-ready.csv",
+      "episode_splits": "datasets/processed/episode_splits_v1.4.0-ml-ready.json",
+      "sample_telemetry": "datasets/sample/sample_incident_telemetry.json"
+    },
+    "research_evaluation_outputs": {
+      "metrics_json": "experiments/results/phase_19_research_evaluation_results.json",
+      "comparison_tables_md": "experiments/results/phase_19_comparison_tables.md",
+      "system_overhead_json": "experiments/results/system_overhead_measurements.json"
+    },
+    "documentation": {
+      "academic_report_docx": "Documentation/Autonomous_Web_Application_Recovery_System_Using_AI-Based_Fault_Diagnosis.docx",
+      "setup_readme": "README.md",
+      "architecture_diagrams": "docs/diagrams/ARCHITECTURE_DIAGRAMS.md",
+      "demonstration_script": "docs/demonstration_script.md",
+      "demonstration_recording": "docs/handover_evidence/autoheal_ai_demonstration.webm",
+      "screenshots_dir": "docs/handover_evidence/screenshots",
+      "release_and_handover_checklist": "docs/release_and_handover_checklist.md",
+      "known_limitations_log": "docs/known_limitations_and_future_work.md"
+    }
+  },
+  "reproducibility_commands": {
+    "run_unit_and_integration_tests": "python -m pytest tests/unit/test_phase_19_contracts.py tests/integration/test_phase_19_end_to_end_workflow.py tests/safety/test_phase_19_safety_resilience.py tests/unit/test_knowledge_base_persistence.py -v",
+    "run_full_regression_tests": "OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python -m pytest tests -q --tb=short",
+    "run_frontend_lint_and_build": "cd frontend && npm run lint && npm run build",
+    "reproduce_research_evaluation": "python experiments/run_phase_19_research_evaluation.py",
+    "reproduce_system_overhead": "python experiments/measure_system_overhead.py",
+    "run_demonstration": "python scripts/demonstrate_controlled_scenario.py",
+    "verify_k8s_manifests": "kubectl kustomize k8s"
+  },
+  "phase_19_baseline": {
+    "automated_tests_passing": "369 / 369 tests passed (earlier Phase 19 milestone)",
+    "timestamp_utc": "2026-11-01T09:30:00Z"
+  },
+  "phase_20_final_acceptance": {
+    "automated_tests_passing": "471 passed, 0 failed (41.84s)",
+    "postgres_protected_target_guard": "VERIFIED (Registry + Policy + Docker/K8s/Simulated Adapters + Executor + ServiceMonitor + API HTTP 403)",
+    "diagnosis_mismatch_and_hypothesis_reporting": "VERIFIED (Model output preserved verbatim; contradiction/mismatch warnings & hypothesis markers in UI & PDF)",
+    "prometheus_telemetry_integration": "PARTIALLY_VERIFIED (PROMETHEUS_URL=http://prometheus:9090 configured in docker-compose.yml; query_prometheus_metrics NaN filter unit tested; live post-edit Compose re-run pending)",
+    "frontend_lint_and_build": "VERIFIED (eslint 0 errors/warnings; vite build succeeded in 411ms)",
+    "browser_verification_screenshots": "VERIFIED (15 PNG screenshots via headless Edge CDP + live Nginx Compose Playwright run, 0 errors)",
+    "express_gateway_e2e_integration": "VERIFIED (live Nginx -> Express Gateway -> FastAPI & Spring Boot inside Compose + test_express_gateway_e2e.py)",
+    "model_integrity_validated": true,
+    "audit_legacy_v1_compatibility": "VERIFIED (882 legacy v1 records preserved; unhashed v1 records marked cryptographically unverified)",
+    "historical_live_run_b1fd65fd": "RESTART_SUCCEEDED_RECOVERY_UNVERIFIED (container 23efde970338 restarted on 2026-11-17; ver-ea045573 sample_history empty)",
+    "docker_compose_9_container_runtime": "PARTIALLY_VERIFIED (isolated autoheal-phase20-acceptance passed prior to final PROMETHEUS_URL/safety edits; post-edit Compose re-check pending)",
+    "spring_boot_live_integration": "VERIFIED (direct/gateway/Nginx 200 UP, PostgreSQL dependencies UP, live stop 503 fallback, live restart 200 recovery)",
+    "demonstration_screen_recording": "VERIFIED (docs/handover_evidence/autoheal_ai_demonstration.webm; 00:06:11.64, 31064040 bytes, 1280x720 VP8 @ 25 fps, SHA-256 ed2a78ac5507cb5b39127823068e8a68126c7c3fa3b0cdc71c973f8a9374b910)",
+    "kubernetes_minikube_cluster_runtime": "PARTIALLY_VERIFIED (kubectl kustomize k8s + 30 unit tests pass; live Minikube NOT VERIFIED — minikube CLI absent, zero kubectl contexts, insufficient host RAM/disk for 6144 MB VM)"
+  }
+}

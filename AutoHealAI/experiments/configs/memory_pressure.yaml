@@ -1,0 +1,20 @@
+experiment_config_version: "1.0.0"
+scenario_id: "SCN_MEM_PRESSURE"
+fault_type: "MEMORY_PRESSURE"
+target_service: "dedicated-worker"
+expected_root_cause_service: "dedicated-worker"
+expected_affected_services:
+  - "dedicated-worker"
+duration_seconds: 15.0
+baseline_duration_seconds: 10.0
+post_fault_observation_seconds: 10.0
+fault_parameters:
+  memory_limit_mb: 256
+  worker_container_name: "autoheal-stress-mem"
+telemetry_sources:
+  - "prometheus"
+  - "logs"
+health_check_targets:
+  - "http://localhost:3000/health"
+random_seed: 42
+safety_profile: "LOCAL_DEV_ONLY"

@@ -1,0 +1,102 @@
+{
+  "experiment_id": "exp_scn_traffic_burst_3233fcc8",
+  "since_iso": "2026-10-16T09:20:35.472426+00:00",
+  "until_iso": "2026-10-16T09:21:12.480825+00:00",
+  "containers": {
+    "autoheal-api-gateway": {
+      "line_count": 0,
+      "error_count": 0,
+      "lines": []
+    },
+    "autoheal-web-service": {
+      "line_count": 0,
+      "error_count": 0,
+      "lines": []
+    },
+    "autoheal-ai-service": {
+      "line_count": 45,
+      "error_count": 0,
+      "lines": [
+        "2026-10-16T09:20:35.573725607Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:36.670965602Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:37.760853460Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:38.824660418Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:39.557443545Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:39.892923867Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:40.972394273Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:42.050786984Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:43.111412477Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:43.667238931Z INFO:     127.0.0.1:54518 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:44.159236491Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:44.557700961Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:45.236399778Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:46.312615722Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:47.439309123Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:48.511130124Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:49.558139952Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:49.589667421Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:50.675228510Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:51.777603967Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:52.888065292Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:53.775728315Z INFO:     127.0.0.1:42072 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:53.948727656Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:54.558833701Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:55.011787560Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:56.089620207Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:57.173782350Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:58.259845006Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:59.334141551Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:20:59.553181617Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:00.390929105Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:01.481016801Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:02.585889909Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:03.662984691Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:03.870035938Z INFO:     127.0.0.1:50420 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:04.553360307Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:04.711247088Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:05.782722029Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:06.842381542Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:07.927322304Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:09.039567515Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:09.552228727Z INFO:     172.19.0.6:52806 - \"GET /metrics HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:10.152576445Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:11.229981627Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK",
+        "2026-10-16T09:21:12.290325072Z INFO:     172.19.0.10:59504 - \"GET /health HTTP/1.1\" 200 OK"
+      ]
+    },
+    "autoheal-postgres": {
+      "line_count": 24,
+      "error_count": 8,
+      "lines": [
+        "2026-10-16T09:20:35.757790214Z 2026-10-16 09:20:35.757 UTC [152] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:20:35.757846656Z 2026-10-16 09:20:35.757 UTC [152] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:20:35.757858971Z 2026-10-16 09:20:35.757 UTC [152] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'baseline_started', '2026-10-16T09:20:35.472984+00:00', '{\"duration_seconds\": 10.0}'::jsonb);",
+        "2026-10-16T09:20:45.973925467Z 2026-10-16 09:20:45.973 UTC [173] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:20:45.973962311Z 2026-10-16 09:20:45.973 UTC [173] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:20:45.973965022Z 2026-10-16 09:20:45.973 UTC [173] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'baseline_completed', '2026-10-16T09:20:45.792887+00:00', '{}'::jsonb);",
+        "2026-10-16T09:20:46.172453212Z 2026-10-16 09:20:46.172 UTC [180] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:20:46.172482089Z 2026-10-16 09:20:46.172 UTC [180] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:20:46.172484709Z 2026-10-16 09:20:46.172 UTC [180] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'injection_requested', '2026-10-16T09:20:45.998877+00:00', '{\"target\": \"api-gateway\"}'::jsonb);",
+        "2026-10-16T09:20:46.448498500Z 2026-10-16 09:20:46.447 UTC [187] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:20:46.448535644Z 2026-10-16 09:20:46.447 UTC [187] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:20:46.448539682Z 2026-10-16 09:20:46.447 UTC [187] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'fault_confirmed_active', '2026-10-16T09:20:46.213605+00:00', '{}'::jsonb);",
+        "2026-10-16T09:21:01.718579380Z 2026-10-16 09:21:01.717 UTC [215] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:21:01.718650778Z 2026-10-16 09:21:01.717 UTC [215] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:21:01.718660290Z 2026-10-16 09:21:01.717 UTC [215] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'fault_confirmed_ended', '2026-10-16T09:21:01.499823+00:00', '{\"observed_duration_seconds\": 15.297}'::jsonb);",
+        "2026-10-16T09:21:01.977800669Z 2026-10-16 09:21:01.977 UTC [222] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:21:01.977863319Z 2026-10-16 09:21:01.977 UTC [222] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:21:01.977867485Z 2026-10-16 09:21:01.977 UTC [222] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'post_fault_started', '2026-10-16T09:21:01.757566+00:00', '{\"observation_seconds\": 10.0}'::jsonb);",
+        "2026-10-16T09:21:02.225250795Z 2026-10-16 09:21:02.224 UTC [229] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:21:02.225284218Z 2026-10-16 09:21:02.224 UTC [229] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:21:02.225286511Z 2026-10-16 09:21:02.224 UTC [229] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'cleanup_verified', '2026-10-16T09:21:02.016523+00:00', '{}'::jsonb);",
+        "2026-10-16T09:21:12.449005893Z 2026-10-16 09:21:12.448 UTC [251] ERROR:  insert or update on table \"experiment_events\" violates foreign key constraint \"experiment_events_experiment_id_fkey\"",
+        "2026-10-16T09:21:12.449116281Z 2026-10-16 09:21:12.448 UTC [251] DETAIL:  Key (experiment_id)=(exp_scn_traffic_burst_3233fcc8) is not present in table \"experiments\".",
+        "2026-10-16T09:21:12.449164396Z 2026-10-16 09:21:12.448 UTC [251] STATEMENT:  INSERT INTO experiment_events (experiment_id, event_type, timestamp_utc, payload) VALUES ('exp_scn_traffic_burst_3233fcc8', 'post_fault_completed', '2026-10-16T09:21:12.261053+00:00', '{}'::jsonb);"
+      ]
+    }
+  },
+  "summary": {
+    "total_lines": 69,
+    "error_lines": 8
+  }
+}

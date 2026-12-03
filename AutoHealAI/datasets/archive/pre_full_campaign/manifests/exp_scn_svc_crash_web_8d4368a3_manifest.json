@@ -1,0 +1,36 @@
+{
+  "experiment_id": "exp_scn_svc_crash_web_8d4368a3",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_SVC_CRASH_WEB",
+  "fault_type": "SERVICE_CRASH",
+  "target_service": "web-service",
+  "expected_root_cause_service": "web-service",
+  "expected_affected_services": [
+    "api-gateway",
+    "web-service"
+  ],
+  "created_at_utc": "2026-10-16T10:48:16.894476+00:00",
+  "baseline_started_at_utc": "2026-10-16T10:48:17.839960+00:00",
+  "injection_requested_at_utc": "2026-10-16T10:48:28.316092+00:00",
+  "fault_started_at_utc": "2026-10-16T10:48:29.397173+00:00",
+  "fault_ended_at_utc": "2026-10-16T10:48:49.593143+00:00",
+  "post_fault_started_at_utc": "2026-10-16T10:48:49.593143+00:00",
+  "completed_at_utc": "2026-10-16T10:49:11.311741+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 19.938,
+  "config_hash": "b209a14b6c2713df",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "stop_timeout_seconds": 5,
+    "health_endpoint": "http://localhost:8080/health"
+  },
+  "status": "COMPLETED"
+}

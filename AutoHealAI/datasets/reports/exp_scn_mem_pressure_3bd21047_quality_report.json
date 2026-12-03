@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_mem_pressure_3bd21047",
+  "scenario_id": "SCN_MEM_PRESSURE",
+  "fault_type": "MEMORY_PRESSURE",
+  "target_service": "dedicated-worker",
+  "expected_root_cause_service": "dedicated-worker",
+  "quality_status": "REJECTED",
+  "quality_reasons": [
+    "No measurable telemetry impact observed during active fault period"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": false,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 35,
+  "total_label_rows": 35,
+  "window_count": 7,
+  "phase_distribution": {
+    "BASELINE": 10,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 15,
+    "POST_FAULT": 10
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_mem_pressure_3bd21047_features.csv",
+    "features_sha256": "9efa7a4590423263d047abf951c497f8a049553c8b1619c094e564c2bcc04e6f",
+    "labels_csv": "datasets\\processed\\exp_scn_mem_pressure_3bd21047_labels.csv",
+    "labels_sha256": "f470d4efa8ad995577558e56cf83277b983019e1429691595b380cd895e5b949"
+  }
+}

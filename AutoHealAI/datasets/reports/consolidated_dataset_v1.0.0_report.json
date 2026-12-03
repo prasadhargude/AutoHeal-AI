@@ -1,0 +1,35 @@
+{
+  "version_tag": "v1.0.0",
+  "total_experiments_consolidated": 1,
+  "total_feature_rows": 56,
+  "total_label_rows": 56,
+  "class_balance": {
+    "anomaly_detection_binary": {
+      "0": 36,
+      "1": 20
+    },
+    "fault_classification_multiclass": {
+      "NORMAL": 36,
+      "SERVICE_CRASH": 20
+    },
+    "root_cause_localization": {
+      "NONE": 36,
+      "web-service": 20
+    }
+  },
+  "missingness_analysis": {
+    "telemetry_missing": 14
+  },
+  "episode_splits": {
+    "train_count": 1,
+    "val_count": 0,
+    "test_count": 0,
+    "splits_file": "datasets\\processed\\group_splits_v1.0.0.json"
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\consolidated_features_v1.0.0.csv",
+    "features_sha256": "4230f7e38f2ae21aeff205907970720b0cec762cc2bd5086eadba0895853d42b",
+    "labels_csv": "datasets\\processed\\consolidated_labels_v1.0.0.csv",
+    "labels_sha256": "a0ce02a87e51d2b71b91f32aa99cc4c34003bf3559a2efac7ee20bbd12b232ca"
+  }
+}

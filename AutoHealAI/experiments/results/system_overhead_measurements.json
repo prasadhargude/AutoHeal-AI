@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-01T09:13:54.232245+00:00",
+    "environment": "Windows 11 / Python 3.12 / x86_64",
+    "benchmark_iterations": 300,
+    "api_benchmark_requests": 100,
+    "dataset_audited": "consolidated_system_windows_v1.4.0-ml-ready.csv"
+  },
+  "system_memory_overhead": {
+    "process_memory_baseline_mb": 174.95,
+    "process_memory_post_load_mb": 178.69,
+    "model_artifacts_memory_delta_mb": 3.74,
+    "peak_benchmark_memory_mb": 181.87,
+    "model_load_latency_ms": 102.51
+  },
+  "model_inference_latency_ms": {
+    "end_to_end_orchestrator": {
+      "p50_median_ms": 19.381,
+      "p90_ms": 28.311,
+      "p95_ms": 30.261,
+      "p99_ms": 36.338,
+      "mean_ms": 20.402,
+      "std_ms": 5.666,
+      "min_ms": 12.558,
+      "max_ms": 40.859,
+      "iterations": 300
+    },
+    "isolation_forest_anomaly_detection": {
+      "p50_median_ms": 9.158,
+      "p90_ms": 12.536,
+      "p95_ms": 13.515,
+      "p99_ms": 15.929,
+      "mean_ms": 9.482,
+      "std_ms": 2.272,
+      "min_ms": 6.495,
+      "max_ms": 22.522,
+      "iterations": 300
+    },
+    "random_forest_fault_classification": {
+      "p50_median_ms": 8.105,
+      "p90_ms": 11.102,
+      "p95_ms": 11.974,
+      "p99_ms": 14.496,
+      "mean_ms": 8.518,
+      "std_ms": 2.011,
+      "min_ms": 5.924,
+      "max_ms": 19.907,
+      "iterations": 300
+    }
+  },
+  "api_endpoint_latency_ms": {
+    "p50_median_ms": 17.586,
+    "p90_ms": 22.998,
+    "p95_ms": 24.187,
+    "p99_ms": 26.531,
+    "mean_ms": 18.224,
+    "requests_measured": 100
+  },
+  "telemetry_data_quality": {
+    "total_windows_audited": 1068,
+    "total_metric_features_audited": 40,
+    "overall_telemetry_loss_rate": 0.33764,
+    "overall_completeness_percentage": 66.236,
+    "columns_with_missing_samples": {
+      "ai_cpu_utilization": 32,
+      "pg_availability": 1068,
+      "pg_request_rate": 1068,
+      "pg_http_5xx_rate": 1068,
+      "pg_latency_seconds": 1068,
+      "pg_cpu_utilization": 1068,
+      "pg_process_memory_rss_bytes": 1068,
+      "worker_availability": 1068,
+      "worker_request_rate": 1068,
+      "worker_http_5xx_rate": 1068,
+      "worker_latency_seconds": 1068,
+      "worker_cpu_utilization": 1068,
+      "worker_process_memory_rss_bytes": 1068,
+      "worker_trace_span_count": 788,
+      "worker_error_log_count": 788
+    },
+    "total_missing_cells": 14424,
+    "total_audited_cells": 42720
+  },
+  "reproducibility": {
+    "script": "experiments/measure_system_overhead.py",
+    "deterministic_execution": true
+  }
+}

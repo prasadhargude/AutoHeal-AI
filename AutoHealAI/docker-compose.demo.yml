@@ -1,0 +1,41 @@
+# ==============================================================================
+# AutoHeal AI — Disposable Demo Target Compose Configuration
+# ==============================================================================
+# Isolated lab container used strictly for live incident detection, recovery,
+# and PDF report acceptance testing.
+#
+# Safety invariants:
+# - Strictly isolated: Never touches web-service, ai-service, postgres, or api-gateway.
+# - Mandatory ownership label: autoheal.demo.ownership=disposable-demo-target
+# - Mandatory environment label: autoheal.environment=isolated-lab
+# - Mandatory project label: com.docker.compose.project=autoheal-demo
+# - Host port bound strictly to loopback: 127.0.0.1:8081:8081
+# - Isolated bridge network: autoheal-demo-network
+# - Restarts: "no" (restarting process via docker clears transient simulated fault)
+# ==============================================================================
+
+name: autoheal-demo
+
+services:
+  autoheal-demo-target:
+    image: python:3.12-alpine
+    container_name: autoheal-demo-target
+    labels:
+      autoheal.demo.ownership: "disposable-demo-target"
+      autoheal.environment: "isolated-lab"
+      autoheal.service.type: "target-application"
+      com.docker.compose.project: "autoheal-demo"
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./scripts/demo_target_server.py:/app/demo_target_server.py:ro
+    working_dir: /app
+    command: ["python", "-u", "demo_target_server.py"]
+    networks:
+      - autoheal-demo-network
+    restart: "no"
+
+networks:
+  autoheal-demo-network:
+    name: autoheal-demo-network
+    driver: bridge

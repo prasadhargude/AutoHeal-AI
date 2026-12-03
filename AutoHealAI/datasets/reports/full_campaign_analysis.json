@@ -1,0 +1,335 @@
+{
+  "total_episodes": 139,
+  "completed": 139,
+  "accepted": 139,
+  "rejected": 0,
+  "cleanup_failures": 0,
+  "total_feature_rows": 4552,
+  "total_label_rows": 4552,
+  "telemetry_completeness": {
+    "total_applicable_cells": 3174,
+    "total_available_cells": 3174,
+    "completeness_pct": 100.0
+  },
+  "repeatability_by_scenario": {
+    "SCN_CPU_STRESS": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 7,
+      "min_total_windows": 7,
+      "max_total_windows": 7,
+      "mean_fault_windows": 3,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_DB_OUTAGE": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 7.15,
+      "min_total_windows": 7,
+      "max_total_windows": 8,
+      "mean_fault_windows": 3.6,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_MEM_PRESSURE": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 7,
+      "min_total_windows": 7,
+      "max_total_windows": 7,
+      "mean_fault_windows": 3.1,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_NORMAL_BASELINE": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 7,
+      "min_total_windows": 7,
+      "max_total_windows": 7,
+      "mean_fault_windows": 0,
+      "mean_baseline_windows": 7,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_SVC_CRASH_AI": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 8.85,
+      "min_total_windows": 7,
+      "max_total_windows": 9,
+      "mean_fault_windows": 4,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_SVC_CRASH_WEB": {
+      "total_runs": 19,
+      "accepted_runs": 19,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 9.37,
+      "min_total_windows": 9,
+      "max_total_windows": 10,
+      "mean_fault_windows": 4,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    },
+    "SCN_TRAFFIC_BURST": {
+      "total_runs": 20,
+      "accepted_runs": 20,
+      "acceptance_rate": 1.0,
+      "mean_total_windows": 7,
+      "min_total_windows": 7,
+      "max_total_windows": 7,
+      "mean_fault_windows": 3,
+      "mean_baseline_windows": 2,
+      "impact_observed_rate": 1.0
+    }
+  },
+  "class_balance": {
+    "anomaly_binary": {
+      "0": 2750,
+      "1": 1762
+    },
+    "fault_type_multiclass": {
+      "NORMAL": 2750,
+      "CPU_OVERLOAD": 300,
+      "DATABASE_UNAVAILABLE": 288,
+      "MEMORY_PRESSURE": 310,
+      "SERVICE_CRASH": 624,
+      "TRAFFIC_OVERLOAD": 240
+    },
+    "root_cause_localization": {
+      "NONE": 2750,
+      "dedicated-worker": 610,
+      "postgres": 288,
+      "ai-service": 320,
+      "web-service": 304,
+      "api-gateway": 240
+    }
+  },
+  "missingness_by_feature": {
+    "availability": 1338,
+    "request_rate": 1338,
+    "http_5xx_rate": 1338,
+    "latency_seconds": 1338,
+    "cpu_utilization": 1338,
+    "process_memory_rss_bytes": 1338
+  },
+  "distribution_stats": {
+    "availability": {
+      "all": {
+        "count": 3204,
+        "mean": 0.9282,
+        "std": 0.2582,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 0.8284,
+        "std": 0.3772,
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "request_rate": {
+      "all": {
+        "count": 3204,
+        "mean": 3.7186,
+        "std": 5.0333,
+        "min": 0.0,
+        "max": 26.6
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 3.5254,
+        "std": 3.7646,
+        "min": 0.0,
+        "max": 26.0
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 3.9873,
+        "std": 6.3842,
+        "min": 0.0,
+        "max": 26.6
+      }
+    },
+    "http_5xx_rate": {
+      "all": {
+        "count": 3204,
+        "mean": 0.1016,
+        "std": 0.3084,
+        "min": 0.0,
+        "max": 3.6
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 0.0781,
+        "std": 0.3218,
+        "min": 0.0,
+        "max": 3.6
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 0.1343,
+        "std": 0.2857,
+        "min": 0.0,
+        "max": 2.0
+      }
+    },
+    "latency_seconds": {
+      "all": {
+        "count": 3204,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "cpu_utilization": {
+      "all": {
+        "count": 3204,
+        "mean": 0.0241,
+        "std": 0.0431,
+        "min": 0.0,
+        "max": 0.5455
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 0.0251,
+        "std": 0.0411,
+        "min": 0.0,
+        "max": 0.5455
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 0.0228,
+        "std": 0.0456,
+        "min": 0.0,
+        "max": 0.3249
+      }
+    },
+    "process_memory_rss_bytes": {
+      "all": {
+        "count": 3204,
+        "mean": 88138782.9288,
+        "std": 34348041.2905,
+        "min": 0.0,
+        "max": 151857144.0
+      },
+      "baseline": {
+        "count": 1864,
+        "mean": 94798375.7425,
+        "std": 25092503.3863,
+        "min": 64819200.0,
+        "max": 151593288.0
+      },
+      "fault": {
+        "count": 1340,
+        "mean": 78874991.1343,
+        "std": 42408699.1825,
+        "min": 0.0,
+        "max": 151857144.0
+      }
+    },
+    "trace_span_count": {
+      "all": {
+        "count": 4552,
+        "mean": 1.4145,
+        "std": 4.9646,
+        "min": 0.0,
+        "max": 48.0
+      },
+      "baseline": {
+        "count": 2675,
+        "mean": 1.9712,
+        "std": 6.0133,
+        "min": 0.0,
+        "max": 48.0
+      },
+      "fault": {
+        "count": 1877,
+        "mean": 0.6212,
+        "std": 2.6796,
+        "min": 0.0,
+        "max": 26.0
+      }
+    },
+    "error_log_count": {
+      "all": {
+        "count": 4552,
+        "mean": 0.6261,
+        "std": 1.4429,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "baseline": {
+        "count": 2675,
+        "mean": 0.508,
+        "std": 1.279,
+        "min": 0.0,
+        "max": 10.0
+      },
+      "fault": {
+        "count": 1877,
+        "mean": 0.7944,
+        "std": 1.6343,
+        "min": 0.0,
+        "max": 10.0
+      }
+    }
+  },
+  "monitor_traffic_burst": {
+    "total_episodes": 20,
+    "request_rate_baseline_mean": 6911.48,
+    "request_rate_fault_mean": 6945.12,
+    "request_rate_pct_change": 0.49,
+    "cpu_baseline_mean": 460.52,
+    "cpu_fault_mean": 462.08,
+    "cpu_pct_change": 0.34,
+    "http_5xx_baseline_mean": 419.0,
+    "http_5xx_fault_mean": 419.0
+  },
+  "monitor_latency": {
+    "total_latency_measurements": 3174,
+    "zero_count": 3174,
+    "zero_percentage": 100.0,
+    "max_latency": 0.0,
+    "mean_latency": 0.0
+  },
+  "monitor_dedicated_worker": {
+    "total_worker_feature_rows": 280,
+    "feature_applicable_count": 0,
+    "feature_applicable_zero_count": 280,
+    "total_worker_error_logs": 0,
+    "direct_metric_availability": 0.0
+  },
+  "leakage_violations": 0
+}

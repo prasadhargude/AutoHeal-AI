@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_normal_baseline_716586e4",
+  "scenario_id": "SCN_NORMAL_BASELINE",
+  "fault_type": "NONE",
+  "target_service": "api-gateway",
+  "expected_root_cause_service": "NONE",
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 28,
+  "total_label_rows": 28,
+  "window_count": 7,
+  "phase_distribution": {
+    "BASELINE": 28,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 0,
+    "POST_FAULT": 0
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_normal_baseline_716586e4_features.csv",
+    "features_sha256": "e1f10b4628090d35d6b404338468955ac118da2b13ae5c64355ce68739f261c3",
+    "labels_csv": "datasets\\processed\\exp_scn_normal_baseline_716586e4_labels.csv",
+    "labels_sha256": "72ecbe81a7d02bc471d529df21fc9d797f68fd51f619cbf8a34d7c52c053f0e5"
+  }
+}

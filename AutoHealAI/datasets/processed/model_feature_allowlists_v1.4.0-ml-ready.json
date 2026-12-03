@@ -1,0 +1,116 @@
+{
+  "version_tag": "v1.4.0-ml-ready",
+  "universal_feature_pool": [
+    "availability",
+    "request_rate",
+    "http_5xx_rate",
+    "latency_seconds",
+    "cpu_utilization",
+    "process_memory_rss_bytes",
+    "trace_span_count",
+    "error_log_count"
+  ],
+  "documented_exclusions": {
+    "latency_seconds": "Zero variance (0.0000s) due to sub-millisecond local Docker bridge networking; causes division by zero in variance scaling.",
+    "dedicated-worker_Task_A": "Excluded from Task A initial anomaly training because background worker stress lacks Prometheus scrape endpoint and produces zero cluster-level telemetry degradation.",
+    "TRAFFIC_OVERLOAD_Task_B": "Excluded from Task B primary internal fault classification because external traffic surges exhibit high client volume without internal software component failures.",
+    "dedicated-worker_Task_C": "Excluded from Task C candidate ranking because uninstrumented worker faults lack root-cause candidates within the eligible candidate pool.",
+    "TRAFFIC_OVERLOAD_Task_C": "Excluded from Task C service candidate ranking because external traffic burst has no internal service root cause (attributing it to api-gateway would be false attribution)."
+  },
+  "task_scopes": {
+    "task_a_anomaly_detection": {
+      "model_type": "Binary Incident Anomaly Detector",
+      "target_column": "system_is_anomaly",
+      "alias_column": "is_anomaly",
+      "eligible_scenarios": [
+        "SCN_NORMAL_BASELINE",
+        "SCN_SVC_CRASH_WEB",
+        "SCN_SVC_CRASH_AI",
+        "SCN_DB_OUTAGE",
+        "SCN_TRAFFIC_BURST"
+      ],
+      "eligible_episodes_count": 100,
+      "excluded_scenarios": [
+        "SCN_CPU_STRESS",
+        "SCN_MEM_PRESSURE"
+      ],
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "applicable_services": [
+        "api-gateway",
+        "web-service",
+        "ai-service"
+      ]
+    },
+    "task_b_fault_classification": {
+      "model_type": "Multi-Class Internal Fault Classifier",
+      "target_column": "fault_type",
+      "eligible_scenarios": [
+        "SCN_NORMAL_BASELINE",
+        "SCN_SVC_CRASH_WEB",
+        "SCN_SVC_CRASH_AI",
+        "SCN_DB_OUTAGE"
+      ],
+      "eligible_episodes_count": 80,
+      "active_classes": [
+        "NORMAL",
+        "SERVICE_CRASH",
+        "DATABASE_UNAVAILABLE"
+      ],
+      "excluded_scenarios": [
+        "SCN_TRAFFIC_BURST",
+        "SCN_CPU_STRESS",
+        "SCN_MEM_PRESSURE"
+      ],
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ]
+    },
+    "task_c_candidate_ranking": {
+      "model_type": "Candidate Root-Cause Ranker / Localization",
+      "candidate_target_column": "is_root_cause",
+      "incident_target_column": "root_cause_service",
+      "candidate_services": [
+        "web-service",
+        "ai-service",
+        "postgres",
+        "api-gateway"
+      ],
+      "eligible_scenarios": [
+        "SCN_SVC_CRASH_WEB",
+        "SCN_SVC_CRASH_AI",
+        "SCN_DB_OUTAGE"
+      ],
+      "eligible_episodes_count": 60,
+      "excluded_scenarios": [
+        "SCN_NORMAL_BASELINE",
+        "SCN_TRAFFIC_BURST",
+        "SCN_CPU_STRESS",
+        "SCN_MEM_PRESSURE"
+      ],
+      "candidate_coverage_guarantee": "100% of eligible incidents have exactly 1 true root cause in candidate_services.",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ]
+    }
+  }
+}

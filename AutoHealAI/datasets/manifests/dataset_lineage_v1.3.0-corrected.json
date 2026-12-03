@@ -1,0 +1,29 @@
+{
+  "dataset_version": "v1.3.0-corrected",
+  "predecessor_version": "v1.2.0-full",
+  "created_at_utc": "2026-10-20T08:30:38.114931+00:00",
+  "campaign_episodes": 140,
+  "source_raw_telemetry_dir": "datasets/raw",
+  "split_algorithm": "deterministic_stratified_episode_partitioning",
+  "split_file": "datasets\\processed\\episode_splits_v1.3.0-corrected.json",
+  "corrections_applied": {
+    "request_rate_and_http_5xx_rate": "Monotonic counter change over window duration (d_counter / dt) with automatic process restart counter reset handling (v2 < v1 => dv = v2). No artificial error fabrication.",
+    "cpu_utilization": "Equivalent CPU cores unclipped (allowing multi-core > 1.0 cores). Java derived from process_cpu_usage JVM process load; Node.js/Python derived from process_cpu_seconds_total delta over window duration. Scrape gaps and missing metrics cleanly evaluate to empty string (no silent zero fabrication).",
+    "jvm_memory": "Aggregation of all JVM memory pools (heap and nonheap) from jvm_memory_used_bytes for web-service.",
+    "trace_and_log_alignment": "Strict temporal window filtering [window_start, window_end).",
+    "label_granularity": "Distinct targets for system incident anomaly (system_is_anomaly), individual service state (service_is_anomaly), candidate ranking (is_root_cause), fault classification (fault_type), and incident root cause (root_cause_service).",
+    "dataset_views": "Published both candidate-level long format (consolidated_features, consolidated_labels) and wide system-window aggregated format (consolidated_system_windows)."
+  },
+  "task_candidate_scopes": {
+    "task_a_anomaly_detection": "Cluster-level incident detection; includes TRAFFIC_OVERLOAD.",
+    "task_b_fault_classification": "Internal component failure classification; includes NORMAL, SERVICE_CRASH, DATABASE_UNAVAILABLE; excludes TRAFFIC_OVERLOAD to avoid false positives during peak load.",
+    "task_c_candidate_ranking": "Candidate services: api-gateway, web-service, ai-service, postgres; excludes unmonitored dedicated-worker."
+  },
+  "artifact_checksums": {
+    "features_csv_sha256": "e61759f453f3929fddfcafccc03761bbe18d7fbe5e7741b3741b8fd1085616be",
+    "labels_csv_sha256": "63e286d610d5112401c1136d0682e09040865c5c00d976fd53033c80b162a4ae",
+    "system_windows_csv_sha256": "f5169c0084a23c6f0aeefa6d1c20dac910502e4ff8772b0ea80ad2561f5a6d3a",
+    "episode_splits_sha256": "7f849c86b6199056a0e4338f9b69723e18ef0a726491734fc2230905c9ea2d54",
+    "model_allowlists_sha256": "52c1db1b306a27ade26ad2f3edf293bcf98f14c1a31e8da7d3dec49e1f595fcf"
+  }
+}

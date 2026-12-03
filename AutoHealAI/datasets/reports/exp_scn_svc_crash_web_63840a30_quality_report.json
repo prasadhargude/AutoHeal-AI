@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_svc_crash_web_63840a30",
+  "scenario_id": "SCN_SVC_CRASH_WEB",
+  "fault_type": "SERVICE_CRASH",
+  "target_service": "web-service",
+  "expected_root_cause_service": "web-service",
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 40,
+  "total_label_rows": 40,
+  "window_count": 10,
+  "phase_distribution": {
+    "BASELINE": 8,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 16,
+    "POST_FAULT": 16
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_svc_crash_web_63840a30_features.csv",
+    "features_sha256": "9789ec37298ca7006f1004e6326e3766724c5b6a03dd114cd6c707f1d98f43dc",
+    "labels_csv": "datasets\\processed\\exp_scn_svc_crash_web_63840a30_labels.csv",
+    "labels_sha256": "2d4c787ef891896f26b282e7258c58e6000700212f76bf20c0728c4e9c4553f6"
+  }
+}

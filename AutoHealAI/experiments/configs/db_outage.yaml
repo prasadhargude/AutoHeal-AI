@@ -1,0 +1,21 @@
+experiment_config_version: "1.0.0"
+scenario_id: "SCN_DB_OUTAGE"
+fault_type: "DATABASE_UNAVAILABLE"
+target_service: "postgres"
+expected_root_cause_service: "postgres"
+expected_affected_services:
+  - "postgres"
+  - "web-service"
+duration_seconds: 15.0
+baseline_duration_seconds: 10.0
+post_fault_observation_seconds: 10.0
+fault_parameters:
+  stop_timeout_seconds: 5
+  container_name: "autoheal-postgres"
+telemetry_sources:
+  - "prometheus"
+  - "logs"
+health_check_targets:
+  - "http://localhost:3000/api/health/dependencies"
+random_seed: 42
+safety_profile: "LOCAL_DEV_ONLY"

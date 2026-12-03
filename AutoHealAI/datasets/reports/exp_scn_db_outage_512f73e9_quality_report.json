@@ -1,0 +1,29 @@
+{
+  "experiment_id": "exp_scn_db_outage_512f73e9",
+  "scenario_id": "SCN_DB_OUTAGE",
+  "fault_type": "DATABASE_UNAVAILABLE",
+  "target_service": "postgres",
+  "expected_root_cause_service": "postgres",
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "total_feature_rows": 28,
+  "total_label_rows": 28,
+  "window_count": 7,
+  "phase_distribution": {
+    "BASELINE": 8,
+    "PRE_FAULT": 0,
+    "FAULT_ACTIVE": 16,
+    "POST_FAULT": 4
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\exp_scn_db_outage_512f73e9_features.csv",
+    "features_sha256": "1d62719ae820b0daf869971599360aad61e67c8ab5c94b8a36c1bea2bcd4e0bd",
+    "labels_csv": "datasets\\processed\\exp_scn_db_outage_512f73e9_labels.csv",
+    "labels_sha256": "dd67d078399fc804103c2b21885fb22b52cf7e060fb175ee4b3b9e064997d315"
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "experiment_id": "exp_scn_traffic_burst_28aa501d",
+  "start_ts": 1792145493.965205,
+  "end_ts": 1792145530.750854,
+  "trace_count": 50,
+  "traces": [
+    {
+      "traceID": "a094950c0e6178a81580297675e0a4d",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505948000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "144e87cdcb05866faf6780e0ac65a390",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505760000000",
+      "durationMs": 11
+    },
+    {
+      "traceID": "99e644d58be208275628ae88be5222c7",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505703000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "7c03ca56111330241e6304e69d4fa124",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505656000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "86ed59e0e0aeb575b6e291a1924bf388",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505577000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "50e6b4fdffba7ea8307adf3e8de3ea84",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505512000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "a946025cb7faf7b6b902674fa79c6152",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505419000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "77dbb902d1766bc766738d81d698d77e",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505373000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "d3c110d156bb6dbb8d7a5414a4495cf",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /metrics",
+      "startTimeUnixNano": "1792145505362000000",
+      "durationMs": 3
+    },
+    {
+      "traceID": "55fd90cddec6fcd539d39165ffe64c31",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505343000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "44fcbf694269acb344377e85c9b6f99f",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505155000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "5491e08f4114d95039535e59195da4c2",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505092000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "2144b4f44998baa7c8d889407ad557f7",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145505061000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "29f69c446321b6a18110b197cfde505b",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504967000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "680c8ed89f41f7e75fc93f50ff681e7",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504903000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "8502e17692549367b606db4265060082",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504826000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "721eeb9b242d2d173d53dad654b3509b",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145504783000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "fb65bc53c66c0fd06bea66a67dc4aba",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504780000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "51003f1de94cdd147d8e958be9331efb",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504717000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "a9049573fad98557894ba9b5e2615d23",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504625000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "7f8e3610346e9b8c377500f96dd4ccdd",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145504579000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "670aac2e29a7b7d46349f435a6019f",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145503708000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "69fdcb5ebab149439de2609d61c4da8d",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145503675000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "874c829cc79cf0cf7e957a7c6f3d37ac",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145503661000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "63b2cf007631940721d8f068de203913",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145502629000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "2c1412572e95d1a088db4f14bc691234",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145502595000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "79e2b8e640ee997d209034337b363436",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145502583000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "20c6586b9a24149d4a95f5e0a7366aef",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145501570000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "4840dd43d28acef23ffae348ec7cb20",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145501539000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "19feb54ad847c2f5f9ea08709cb4f17a",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145500510000000",
+      "durationMs": 7
+    },
+    {
+      "traceID": "456fb4ea45fe15a7942bd3291df70798",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145500479000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "9dde6b939e8261afafd2075993cc8f45",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145499443000000",
+      "durationMs": 7
+    },
+    {
+      "traceID": "7896a747796498144161fe817d2b708a",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145499428000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "97582983401bfa1f17550380a1bf9fed",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145498399000000",
+      "durationMs": 7
+    },
+    {
+      "traceID": "9e169567e79d8de34279a87728acd71a",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145498386000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "5186bf3d52ec06e1cfbe3717a5a4de71",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145497330000000",
+      "durationMs": 8
+    },
+    {
+      "traceID": "b1c71d1e91b18e7a87fa954f540d5284",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145497304000000",
+      "durationMs": 8
+    },
+    {
+      "traceID": "a891f54c7f2da880f77ea84159e61fa3",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145497284000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "a86e6454319ae589193a9701840eba20",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145496205000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "4172a726f2cb7c8f69a1f3b4bae4be43",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /metrics",
+      "startTimeUnixNano": "1792145495362000000",
+      "durationMs": 4
+    },
+    {
+      "traceID": "dac09322b0219d603912a8a72fd3c14d",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145495156000000",
+      "durationMs": 19
+    },
+    {
+      "traceID": "c3032e41b87f92e173e3001a235d95d",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145495131000000",
+      "durationMs": 9
+    },
+    {
+      "traceID": "5ee87be698d077f7ca48c21116ba808",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145495112000000",
+      "durationMs": 9
+    },
+    {
+      "traceID": "98d45cdf34dd7ba6bfabf8712243073f",
+      "rootServiceName": "ai-service",
+      "rootTraceName": "GET /health",
+      "startTimeUnixNano": "1792145494449519668",
+      "durationMs": 1
+    },
+    {
+      "traceID": "ba3f7a1d0237a2abb2bfe41544118fe9",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145494096000000",
+      "durationMs": 8
+    },
+    {
+      "traceID": "3b97ebb10b6c8b99be6d7b1ddef2a0d7",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145494080000000",
+      "durationMs": 5
+    },
+    {
+      "traceID": "3a6e2de95c8acf2eb862edbd6961b91b",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145494058000000",
+      "durationMs": 6
+    },
+    {
+      "traceID": "6a1aa6e4f39a921757910b9ca21f440c",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/web/health",
+      "startTimeUnixNano": "1792145493754000000",
+      "durationMs": 7
+    },
+    {
+      "traceID": "f5bd731f6abfd134d1f7bc9d8731ae78",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/health/dependencies",
+      "startTimeUnixNano": "1792145493035000000",
+      "durationMs": 12
+    },
+    {
+      "traceID": "ed0ec5a3bedcfe000dafcabcb9e77c15",
+      "rootServiceName": "api-gateway",
+      "rootTraceName": "GET /api/ai/health",
+      "startTimeUnixNano": "1792145493005000000",
+      "durationMs": 11
+    }
+  ]
+}

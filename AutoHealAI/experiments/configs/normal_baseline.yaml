@@ -1,0 +1,23 @@
+experiment_config_version: "1.0.0"
+scenario_id: "SCN_NORMAL_BASELINE"
+fault_type: "NONE"
+target_service: "api-gateway"
+expected_root_cause_service: "NONE"
+expected_affected_services: []
+duration_seconds: 15.0
+baseline_duration_seconds: 10.0
+post_fault_observation_seconds: 10.0
+fault_parameters:
+  description: "Observational control episode measuring nominal healthy application operation under regular traffic"
+  inject_fault: false
+telemetry_sources:
+  - "prometheus"
+  - "tempo"
+  - "logs"
+health_check_targets:
+  - "http://localhost:3000/health"
+  - "http://localhost:3000/api/web/health"
+  - "http://localhost:3000/api/ai/health"
+  - "http://localhost:3000/api/health/dependencies"
+random_seed: 42
+safety_profile: "LOCAL_DEV_ONLY"

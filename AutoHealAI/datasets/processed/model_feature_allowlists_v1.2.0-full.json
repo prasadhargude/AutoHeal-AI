@@ -1,0 +1,76 @@
+{
+  "version_tag": "v1.2.0-full",
+  "universal_feature_pool": [
+    "availability",
+    "request_rate",
+    "http_5xx_rate",
+    "latency_seconds",
+    "cpu_utilization",
+    "process_memory_rss_bytes",
+    "trace_span_count",
+    "error_log_count"
+  ],
+  "documented_exclusions": {
+    "latency_seconds": "Zero variance (0.0000s) due to sub-millisecond local Docker bridge networking; causes division by zero in variance scaling.",
+    "TRAFFIC_OVERLOAD": "Weak observability under default burst params; excluded from Phase 5 active classification targets.",
+    "dedicated-worker_cpu_mem": "Uninstrumented internal worker lacking Prometheus scrape target; excluded until cAdvisor cgroup metrics are added."
+  },
+  "models": {
+    "task_a_anomaly_detection": {
+      "model_type": "Binary Anomaly Detector",
+      "target_column": "is_anomaly",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "applicable_services": [
+        "api-gateway",
+        "web-service",
+        "ai-service"
+      ]
+    },
+    "task_b_fault_classification": {
+      "model_type": "Multi-Class Fault Classifier",
+      "target_column": "fault_type",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "active_classes": [
+        "NORMAL",
+        "SERVICE_CRASH",
+        "DATABASE_UNAVAILABLE"
+      ]
+    },
+    "task_c_candidate_ranking": {
+      "model_type": "Service Candidate Ranker / Localization",
+      "candidate_target_column": "is_root_cause",
+      "incident_target_column": "root_cause_service",
+      "active_features": [
+        "availability",
+        "request_rate",
+        "http_5xx_rate",
+        "cpu_utilization",
+        "process_memory_rss_bytes",
+        "trace_span_count",
+        "error_log_count"
+      ],
+      "candidate_services": [
+        "api-gateway",
+        "web-service",
+        "ai-service",
+        "postgres"
+      ]
+    }
+  }
+}

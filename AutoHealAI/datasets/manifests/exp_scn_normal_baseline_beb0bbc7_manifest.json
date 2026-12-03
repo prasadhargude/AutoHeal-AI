@@ -1,0 +1,33 @@
+{
+  "experiment_id": "exp_scn_normal_baseline_beb0bbc7",
+  "schema_version": "1.0.0",
+  "scenario_id": "SCN_NORMAL_BASELINE",
+  "fault_type": "NONE",
+  "target_service": "api-gateway",
+  "expected_root_cause_service": "NONE",
+  "expected_affected_services": [],
+  "created_at_utc": "2026-10-16T12:55:46.010491+00:00",
+  "baseline_started_at_utc": "2026-10-16T12:55:47.299387+00:00",
+  "injection_requested_at_utc": "2026-10-16T12:55:57.802547+00:00",
+  "fault_started_at_utc": "2026-10-16T12:55:58.041204+00:00",
+  "fault_ended_at_utc": "2026-10-16T12:56:13.474106+00:00",
+  "post_fault_started_at_utc": "2026-10-16T12:56:13.474660+00:00",
+  "completed_at_utc": "2026-10-16T12:56:25.360920+00:00",
+  "configured_duration_seconds": 15.0,
+  "observed_duration_seconds": 15.219,
+  "config_hash": "e585a4df00a2cd66",
+  "code_revision": "40d8eacf24c9f3f971b3fec053a4821887e11c47",
+  "injection_succeeded": true,
+  "impact_observed": true,
+  "cleanup_succeeded": true,
+  "telemetry_complete": true,
+  "quality_status": "ACCEPTED",
+  "quality_reasons": [
+    "All preflight, telemetry, impact, and cleanup criteria met"
+  ],
+  "parameters": {
+    "description": "Observational control episode measuring nominal healthy application operation under regular traffic",
+    "inject_fault": false
+  },
+  "status": "COMPLETED"
+}

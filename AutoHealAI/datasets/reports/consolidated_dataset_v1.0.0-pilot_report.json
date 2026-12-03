@@ -1,0 +1,50 @@
+{
+  "version_tag": "v1.0.0-pilot",
+  "total_experiments_consolidated": 8,
+  "total_feature_rows": 291,
+  "total_label_rows": 291,
+  "class_balance": {
+    "anomaly_detection_binary": {
+      "0": 176,
+      "1": 115
+    },
+    "fault_classification_multiclass": {
+      "NORMAL": 176,
+      "CPU_OVERLOAD": 15,
+      "DATABASE_UNAVAILABLE": 16,
+      "MEMORY_PRESSURE": 20,
+      "SERVICE_CRASH": 52,
+      "TRAFFIC_OVERLOAD": 12
+    },
+    "root_cause_localization": {
+      "NONE": 176,
+      "dedicated-worker": 35,
+      "postgres": 16,
+      "ai-service": 16,
+      "web-service": 36,
+      "api-gateway": 12
+    }
+  },
+  "missingness_analysis": {
+    "availability": 84,
+    "request_rate": 84,
+    "http_5xx_rate": 84,
+    "latency_seconds": 84,
+    "cpu_utilization": 84,
+    "process_memory_rss_bytes": 84
+  },
+  "episode_splits": {
+    "algorithm": "deterministic_stratified_episode_partitioning",
+    "seed": 42,
+    "train_count": 7,
+    "val_count": 1,
+    "test_count": 0,
+    "splits_file": "datasets\\processed\\episode_splits_v1.0.0-pilot.json"
+  },
+  "artifacts": {
+    "features_csv": "datasets\\processed\\consolidated_features_v1.0.0-pilot.csv",
+    "features_sha256": "519c76da93ff5a441a3eb2daa994dc75cdb9a1c5260ced391e81b2648bab0785",
+    "labels_csv": "datasets\\processed\\consolidated_labels_v1.0.0-pilot.csv",
+    "labels_sha256": "8971a246885b1054b87acbe924c515529e0116cf253155cf27131ee86b0dc8ad"
+  }
+}

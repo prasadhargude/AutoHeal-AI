@@ -1,0 +1,23 @@
+experiment_config_version: "1.0.0"
+scenario_id: "SCN_TRAFFIC_BURST"
+fault_type: "TRAFFIC_OVERLOAD"
+target_service: "api-gateway"
+expected_root_cause_service: "api-gateway"
+expected_affected_services:
+  - "api-gateway"
+  - "web-service"
+duration_seconds: 15.0
+baseline_duration_seconds: 10.0
+post_fault_observation_seconds: 10.0
+fault_parameters:
+  target_url: "http://localhost:3000/api/web/health"
+  requests_per_second: 20
+  concurrency: 4
+telemetry_sources:
+  - "prometheus"
+  - "tempo"
+  - "logs"
+health_check_targets:
+  - "http://localhost:3000/health"
+random_seed: 42
+safety_profile: "LOCAL_DEV_ONLY"

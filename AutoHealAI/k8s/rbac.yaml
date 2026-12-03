@@ -1,0 +1,89 @@
+# ==============================================================================
+# AutoHeal AI — Least-Privilege Role-Based Access Control (RBAC) (Phase 18)
+# Dedicated strictly to namespace 'autoheal-lab'.
+# Zero cluster-admin privileges; wildcards ('*') are strictly avoided.
+# ==============================================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: autoheal-recovery-controller
+  namespace: autoheal-lab
+  labels:
+    app.kubernetes.io/name: autoheal-recovery-controller
+    app.kubernetes.io/part-of: autoheal-ai
+    environment: test
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: autoheal-recovery-role
+  namespace: autoheal-lab
+  labels:
+    app.kubernetes.io/name: autoheal-recovery-role
+    app.kubernetes.io/part-of: autoheal-ai
+    environment: test
+rules:
+  # 1. Deployment management: restart rollout, rollback revision, replica scaling
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - deployments/scale
+    verbs:
+      - get
+      - list
+      - watch
+      - update
+      - patch
+
+  # 2. Rollout history and replicasets: read-only inspection of previous revisions
+  - apiGroups: ["apps"]
+    resources:
+      - controllerrevisions
+      - replicasets
+    verbs:
+      - get
+      - list
+      - watch
+
+  # 3. Workload telemetry: read-only inspection of Pods, events, and container logs
+  - apiGroups: [""]
+    resources:
+      - pods
+      - pods/status
+      - pods/log
+      - events
+    verbs:
+      - get
+      - list
+      - watch
+
+  # 4. Service discovery and configuration inspection (read-only)
+  - apiGroups: [""]
+    resources:
+      - services
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: autoheal-recovery-binding
+  namespace: autoheal-lab
+  labels:
+    app.kubernetes.io/name: autoheal-recovery-binding
+    app.kubernetes.io/part-of: autoheal-ai
+    environment: test
+subjects:
+  - kind: ServiceAccount
+    name: autoheal-recovery-controller
+    namespace: autoheal-lab
+roleRef:
+  kind: Role
+  name: autoheal-recovery-role
+  apiGroup: rbac.authorization.k8s.io

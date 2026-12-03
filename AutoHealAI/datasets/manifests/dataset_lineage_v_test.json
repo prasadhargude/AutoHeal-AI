@@ -1,0 +1,30 @@
+{
+  "dataset_version": "v_test",
+  "predecessor_version": "v1.3.0-corrected",
+  "created_at_utc": "2026-11-01T11:51:05.565607+00:00",
+  "campaign_episodes": 1,
+  "source_raw_telemetry_dir": "datasets/raw",
+  "split_algorithm": "deterministic_stratified_episode_partitioning",
+  "split_file": "C:\\Users\\pp860\\AppData\\Local\\Temp\\pytest-of-pp860\\pytest-37\\test_dataset_consolidator0\\proc\\episode_splits_v_test.json",
+  "corrections_applied": {
+    "request_rate_and_http_5xx_rate": "Monotonic counter change over window duration (d_counter / dt) with automatic process restart counter reset handling (v2 < v1 => dv = v2). No artificial error fabrication.",
+    "cpu_utilization": "Equivalent CPU cores unclipped (allowing multi-core > 1.0 cores). Java OperatingSystemMXBean process load converted to equivalent CPU cores using effective container CPU capacity (N=12). Node.js/Python derived from process_cpu_seconds_total delta over window duration. Scrape gaps cleanly evaluate to empty string.",
+    "jvm_memory": "Aggregation of all JVM memory pools (heap and nonheap) from jvm_memory_used_bytes for web-service.",
+    "trace_and_log_alignment": "Strict temporal window filtering [window_start, window_end).",
+    "label_granularity": "Distinct targets for system incident anomaly (system_is_anomaly), individual service state (service_is_anomaly), candidate ranking (is_root_cause), fault classification (fault_type), and incident root cause (root_cause_service).",
+    "dataset_views": "Published both candidate-level long format (consolidated_features, consolidated_labels) and wide system-window aggregated format (consolidated_system_windows).",
+    "training_scope_eligibility": "Defined explicit eligible scenario sets and disjoint train/val/test partitions for Task A (100 episodes), Task B (80 episodes), and Task C (60 episodes with 100% root cause candidate coverage)."
+  },
+  "task_candidate_scopes": {
+    "task_a_anomaly_detection": "100 eligible episodes; excludes unmonitored dedicated-worker stress.",
+    "task_b_fault_classification": "80 eligible episodes; internal failure modes (NORMAL, SERVICE_CRASH, DATABASE_UNAVAILABLE); excludes external traffic burst and unmonitored worker stress.",
+    "task_c_candidate_ranking": "60 eligible episodes; candidate services: web-service, ai-service, postgres, api-gateway; 100% true root cause guarantee."
+  },
+  "artifact_checksums": {
+    "features_csv_sha256": "b3e679e1531d9f0666ffbc33d65959865137ed5de3515e70cb856553cf910213",
+    "labels_csv_sha256": "dba76d8ec2ded8760f62f8e64a522f2321fd158d24ab71dddfd9fd8016c4fcd2",
+    "system_windows_csv_sha256": "f71666b8cd83902fecb84cbb995b5bce0687b3c1c95519fd5b8eb84aebf27590",
+    "episode_splits_sha256": "7f9331af94b004889b88363a957fb862ea6c1498505bdd3bb115125bdf8b0830",
+    "model_allowlists_sha256": "a706a9b696a4d231ef47551ec9ca1779d13967bc4e4d8854fa05e3775dc6f052"
+  }
+}

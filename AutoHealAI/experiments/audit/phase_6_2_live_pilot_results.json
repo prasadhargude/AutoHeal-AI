@@ -1,0 +1,233 @@
+{
+  "mode": "LIVE_HEALTHY_PILOT",
+  "pilot_start_utc": "2026-10-20T12:01:04.194611+00:00",
+  "pilot_end_utc": "2026-10-20T12:01:17.632353+00:00",
+  "total_windows_observed": 10,
+  "duration_seconds": 13.44,
+  "anomalies_detected": 0,
+  "faults_classified": {
+    "SERVICE_CRASH": 10
+  },
+  "root_causes_ranked": {
+    "NONE": 10
+  },
+  "policy_outcomes": {
+    "NOMINAL": 10
+  },
+  "deduplication_count": 0,
+  "proposed_actions_count": 0,
+  "proposed_actions": [],
+  "telemetry_gaps_summary": {
+    "gw_http_5xx_rate": 10,
+    "web_http_5xx_rate": 10,
+    "ai_http_5xx_rate": 10
+  },
+  "latency_ms": {
+    "average": 33.51,
+    "max": 44.65,
+    "min": 22.07
+  },
+  "infrastructure_mutated": false,
+  "window_reports": [
+    {
+      "window_index": 0,
+      "timestamp_utc": "2026-10-20T12:01:04.725315+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 44.65
+    },
+    {
+      "window_index": 1,
+      "timestamp_utc": "2026-10-20T12:01:06.259743+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 44.0
+    },
+    {
+      "window_index": 2,
+      "timestamp_utc": "2026-10-20T12:01:07.697851+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 29.61
+    },
+    {
+      "window_index": 3,
+      "timestamp_utc": "2026-10-20T12:01:09.115816+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 31.75
+    },
+    {
+      "window_index": 4,
+      "timestamp_utc": "2026-10-20T12:01:10.575200+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 29.76
+    },
+    {
+      "window_index": 5,
+      "timestamp_utc": "2026-10-20T12:01:11.984826+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 22.07
+    },
+    {
+      "window_index": 6,
+      "timestamp_utc": "2026-10-20T12:01:13.419791+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 41.05
+    },
+    {
+      "window_index": 7,
+      "timestamp_utc": "2026-10-20T12:01:14.821796+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 29.83
+    },
+    {
+      "window_index": 8,
+      "timestamp_utc": "2026-10-20T12:01:16.212557+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 31.4
+    },
+    {
+      "window_index": 9,
+      "timestamp_utc": "2026-10-20T12:01:17.632353+00:00",
+      "is_anomaly": false,
+      "predicted_fault": "SERVICE_CRASH",
+      "root_cause_service": null,
+      "policy_outcome": "NOMINAL",
+      "lifecycle_state": "RESOLVED",
+      "proposed_action": null,
+      "target_service": null,
+      "dry_run_executed": false,
+      "infrastructure_mutated": false,
+      "observation_source": "PROMETHEUS_LIVE",
+      "telemetry_gaps": [
+        "gw_http_5xx_rate",
+        "web_http_5xx_rate",
+        "ai_http_5xx_rate"
+      ],
+      "latency_ms": 30.95
+    }
+  ]
+}

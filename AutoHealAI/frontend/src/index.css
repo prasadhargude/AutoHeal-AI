@@ -1,0 +1,162 @@
+/* ==========================================================================
+   AutoHeal AI — Enterprise SRE Operations Design System Tokens
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  --bg-canvas: #090e1a;
+  --bg-surface: #111827;
+  --bg-elevated: #182235;
+  --bg-hover: #1e293b;
+  --bg-input: #0f172a;
+  --bg-code: #0b1222;
+
+  --border-subtle: #1f2a40;
+  --border-strong: #2d3c59;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-primary: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-muted: rgba(59, 130, 246, 0.14);
+
+  --status-up: #10b981;
+  --status-up-bg: rgba(16, 185, 129, 0.13);
+  --status-up-border: rgba(16, 185, 129, 0.35);
+
+  --status-degraded: #f59e0b;
+  --status-degraded-bg: rgba(245, 158, 11, 0.13);
+  --status-degraded-border: rgba(245, 158, 11, 0.35);
+
+  --status-down: #ef4444;
+  --status-down-bg: rgba(239, 68, 68, 0.13);
+  --status-down-border: rgba(239, 68, 68, 0.35);
+
+  --status-sim: #6366f1;
+  --status-sim-bg: rgba(99, 102, 241, 0.14);
+  --status-sim-border: rgba(99, 102, 241, 0.35);
+
+  --status-neutral: #64748b;
+  --status-neutral-bg: rgba(100, 116, 139, 0.14);
+  --status-neutral-border: rgba(100, 116, 139, 0.35);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme='light'] {
+  --bg-canvas: #f3f6fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --bg-input: #ffffff;
+  --bg-code: #f1f5f9;
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-muted: rgba(37, 99, 235, 0.1);
+
+  --status-up: #059669;
+  --status-up-bg: rgba(5, 150, 105, 0.1);
+  --status-up-border: rgba(5, 150, 105, 0.3);
+
+  --status-degraded: #d97706;
+  --status-degraded-bg: rgba(217, 119, 6, 0.1);
+  --status-degraded-border: rgba(217, 119, 6, 0.3);
+
+  --status-down: #dc2626;
+  --status-down-bg: rgba(220, 38, 38, 0.1);
+  --status-down-border: rgba(220, 38, 38, 0.3);
+
+  --status-sim: #4f46e5;
+  --status-sim-bg: rgba(79, 70, 229, 0.1);
+  --status-sim-border: rgba(79, 70, 229, 0.3);
+
+  --status-neutral: #475569;
+  --status-neutral-bg: rgba(71, 85, 105, 0.08);
+  --status-neutral-border: rgba(71, 85, 105, 0.25);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
