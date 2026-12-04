@@ -35,7 +35,7 @@ if exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" (
 )
 set /a DOCKER_WAIT=0
 :wait_docker
-timeout /t 3 /nobreak >nul
+ping -n 4 127.0.0.1 >nul
 docker info >nul 2>&1
 if not errorlevel 1 goto :docker_ready
 set /a DOCKER_WAIT+=3
@@ -221,7 +221,7 @@ if !TRIES! GEQ !MAX_TRIES! (
     echo       [FAIL] !LABEL! did not respond at !URL!
     exit /b 1
 )
-timeout /t 2 /nobreak >nul
+ping -n 3 127.0.0.1 >nul
 goto :retry_loop
 
 :fail

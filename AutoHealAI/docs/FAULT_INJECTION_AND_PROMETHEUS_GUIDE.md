@@ -70,7 +70,12 @@ python scripts/run_isolated_live_acceptance.py --mode isolated-live --confirm-ta
 **What it demonstrates:** Real-time background probe tracking (`UP` -> `DEGRADED` -> `DOWN` -> Incident Opened -> Cleared/Restarted -> `UP` + PDF in Reports Center).
 
 ### Commands to Run
+*(Note: Scenario 1 tears down `autoheal-demo-target` when it finishes, so always start `.\start-demo-target.bat` first before calling port `8081`.)*
 ```powershell
+# 0. Start autoheal-demo-target on port 8081 (skip if already Up)
+cd C:\WT_EDI\AutoHeal-AI\AutoHealAI
+.\start-demo-target.bat
+
 # 1. Ensure monitoring background loop is running
 Invoke-RestMethod -Uri "http://localhost:80/api/monitor/start" -Method POST
 
@@ -331,3 +336,4 @@ Invoke-RestMethod -Uri "http://localhost:80/api/incidents/simulate-dry-run" -Met
 | **Process Memory RSS (MB)** | `process_resident_memory_bytes / (1024 * 1024)` | Stable MB | Tracks process restart drop/regrowth |
 | **Spring Boot JVM Memory (MB)** | `sum by (area) (jvm_memory_used_bytes{job="web-service"}) / (1024 * 1024)` | Stable heap & nonheap | Drops on `web-service` restart |
 | **HikariCP DB Pool Active/Pending** | `hikaricp_connections_active` / `hikaricp_connections_pending` | Active >= `0`, Pending `0` | Pending `> 0` during DB outage *(after first DB query)* |
+

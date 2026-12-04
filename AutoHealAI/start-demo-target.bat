@@ -34,7 +34,7 @@ if %TRIES% GEQ 15 (
     popd
     exit /b 1
 )
-timeout /t 1 /nobreak >nul
+ping -n 2 127.0.0.1 >nul
 goto :wait_demo
 
 :demo_up
