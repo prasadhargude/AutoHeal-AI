@@ -1074,6 +1074,17 @@ class ServiceMonitor:
             "pg_error_log_count": 0.0,
         }
 
+        sc_id = (self.scenario_context or {}).get("scenario_id")
+        if sc_id == "SCN_NORMAL_BASELINE":
+            return window
+        if sc_id == "SCN_TRAFFIC_BURST":
+            window["gw_availability"] = 0.0
+            window["gw_request_rate"] = 185.0
+            window["gw_http_5xx_rate"] = 0.35
+            window["gw_latency_seconds"] = 1.45
+            window["gw_cpu_utilization"] = 0.92
+            return window
+
         if service_name == "web-service":
             window["web_availability"] = 0.0
             window["web_http_5xx_rate"] = 0.85

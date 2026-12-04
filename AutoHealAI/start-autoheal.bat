@@ -151,6 +151,10 @@ if errorlevel 1 (
     echo [ERROR] Prometheus or Grafana failed health checks.
     goto :fail
 )
+if exist "docker-compose.demo.yml" (
+    echo       Starting optional isolated demo target ^(autoheal-demo-target^)...
+    docker compose -p autoheal-demo -f docker-compose.demo.yml up -d
+)
 echo.
 
 REM ----------------------------------------------------------------------------
@@ -171,6 +175,7 @@ call :check_url "Prometheus" "http://127.0.0.1:!PROMETHEUS_PORT!/-/healthy" 30
 if errorlevel 1 goto :fail
 call :check_url "Grafana" "http://127.0.0.1:!GRAFANA_PORT!/api/health" 30
 if errorlevel 1 goto :fail
+if exist "docker-compose.demo.yml" call :check_url "Demo Target" "http://127.0.0.1:8081/health" 15
 
 echo.
 echo Current Container Status:

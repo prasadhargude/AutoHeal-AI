@@ -906,7 +906,7 @@ def build_fault_lab_catalog(repo_root: Path) -> List[Dict[str, Any]]:
             "expected_telemetry_signature": expected_signatures.get(ft_val, "Measured Golden Signals deviation."),
             "expected_diagnosis_class": ft_val if ft_val in ("NORMAL", "SERVICE_CRASH", "DATABASE_UNAVAILABLE") else f"UNSUPPORTED ({ft_val} — policy abstains/blocks)",
             "permitted_recovery_option": rec_action.value if rec_action else "NONE (No automated action; observe/escalate)",
-            "dry_run_simulation_supported": ft_val in ("SERVICE_CRASH", "DATABASE_UNAVAILABLE", "NONE"),
+            "dry_run_simulation_supported": ft_val in ("SERVICE_CRASH", "DATABASE_UNAVAILABLE", "TRAFFIC_OVERLOAD", "NONE"),
             "isolated_live_eligible": False,
         })
 

@@ -109,8 +109,14 @@ services:
       WEB_SERVICE_HEALTH_URL: http://web-service:8080/health
       AI_SERVICE_HEALTH_URL: http://ai-service:8000/health
       POSTGRES_HOST_PORT: postgres:5432
+      POSTGRES_DB: ${POSTGRES_DB:-autoheal}
+      POSTGRES_USER: ${POSTGRES_USER:-autoheal_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-autoheal_dev_pass_2026}
+      DEMO_TARGET_HEALTH_URL: ${DEMO_TARGET_HEALTH_URL:-http://host.docker.internal:8081/health}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
       OTEL_SERVICE_NAME: ai-service
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "${AI_SERVICE_PORT:-8000}:8000"
     healthcheck:

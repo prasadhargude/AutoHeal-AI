@@ -99,8 +99,10 @@ def get_report_service() -> IncidentReportService:
     global _report_service
     if _report_service is not None:
         return _report_service
-    from recovery_controller.report_service import get_report_service as _get_global_svc
-    return _get_global_svc()
+    svc = _global_get_report_service()
+    svc.knowledge_base = get_knowledge_base()
+    svc.audit_logger = get_audit_logger()
+    return svc
 
 
 def set_api_dependencies(

@@ -573,3 +573,70 @@ def test_live_execution_evidence_substantiation_and_corrupted_report_handling(is
     assert repaired_check["verified"] is True
     assert repaired_check["valid_pdf_header"] is True
 
+
+def test_kb_sync_prevents_split_brain_empty_pdf_report(isolated_platform):
+    """Separate IncidentKnowledgeBase readers stay in sync with JSONL writes during PDF generation."""
+    tmp_path = isolated_platform["tmp_path"]
+    kb_path = str(tmp_path / "kb.jsonl")
+    # Independent reader initialized before any new incident is written
+    sibling_kb = IncidentKnowledgeBase(storage_path=kb_path)
+    sibling_rpt = IncidentReportService(
+        reports_dir=str(tmp_path / "sibling_reports"),
+        knowledge_base=sibling_kb,
+        audit_logger=isolated_platform["audit_logger"],
+    )
+
+    code, _, raw = asyncio.run(
+        call_asgi(
+            "POST",
+            "/api/incidents/simulate-dry-run",
+            {"scenario_id": "SCN_SVC_CRASH_WEB", "target_service": "web-service", "mode": "dry_run"},
+        )
+    )
+    assert code == 200
+    inc_id = json.loads(raw.decode())["incident_id"]
+
+    # Sibling KB must see the newly written INCIDENT / OBSERVATION / DIAGNOSIS / PROPOSAL records
+    synced = sibling_kb.get_incident(inc_id)
+    assert synced is not None
+    rec_types = {r["record_type"] for r in synced["records"]}
+    assert {"INCIDENT", "OBSERVATION", "DIAGNOSIS", "PROPOSAL"}.issubset(rec_types)
+
+    meta = sibling_rpt.generate_report(inc_id, force_regenerate=True)
+    assert meta.status == "GENERATED"
+    assert meta.file_size_bytes > 4000
+
+
+def test_multiple_fault_lab_scenarios_supported_and_differentiated(isolated_platform):
+    """Fault Lab exposes TRAFFIC_OVERLOAD and NONE scenarios with scenario-specific telemetry."""
+    code, _, raw = asyncio.run(call_asgi("GET", "/api/fault-lab/scenarios"))
+    assert code == 200
+    sc_map = {s["scenario_id"]: s for s in json.loads(raw.decode())["scenarios"]}
+    assert sc_map["SCN_TRAFFIC_BURST"]["dry_run_simulation_supported"] is True
+    assert sc_map["SCN_NORMAL_BASELINE"]["dry_run_simulation_supported"] is True
+
+    code_t, _, raw_t = asyncio.run(
+        call_asgi(
+            "POST",
+            "/api/incidents/simulate-dry-run",
+            {"scenario_id": "SCN_TRAFFIC_BURST", "target_service": "api-gateway", "mode": "dry_run"},
+        )
+    )
+    assert code_t == 200
+    inv_t = json.loads(raw_t.decode())["investigation"]
+    assert inv_t["what_happened"]["telemetry_window"]["gw_request_rate"] == 185.0
+    assert inv_t["report_status"]["status"] == "GENERATED"
+
+    code_n, _, raw_n = asyncio.run(
+        call_asgi(
+            "POST",
+            "/api/incidents/simulate-dry-run",
+            {"scenario_id": "SCN_NORMAL_BASELINE", "target_service": "api-gateway", "mode": "dry_run"},
+        )
+    )
+    assert code_n == 200
+    inv_n = json.loads(raw_n.decode())["investigation"]
+    assert inv_n["what_happened"]["telemetry_window"]["gw_availability"] == 1.0
+    assert inv_n["report_status"]["status"] == "GENERATED"
+
+

@@ -62,6 +62,8 @@ class IncidentKnowledgeBase:
     def __init__(self, storage_path: Optional[str] = None) -> None:
         self.storage_path = Path(storage_path) if storage_path else None
         self._records: List[KnowledgeBaseRecord] = []
+        self._record_ids: set[str] = set()
+        self._loaded_size: int = 0
         self._incidents: Dict[str, Dict[str, Any]] = {}
         self._proposals: Dict[str, Dict[str, Any]] = {}
         self._actions: Dict[str, Dict[str, Any]] = {}
@@ -72,33 +74,66 @@ class IncidentKnowledgeBase:
 
     def _persist_record(self, record: KnowledgeBaseRecord) -> None:
         """Append record to persistent JSONL log if configured."""
+        self._record_ids.add(record.record_id)
         if self.storage_path:
             self.storage_path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.storage_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(record.to_dict()) + "\n")
+            try:
+                self._loaded_size = self.storage_path.stat().st_size
+            except OSError:
+                pass
+
+    def _sync_from_storage(self) -> None:
+        """Reload newly appended JSONL records from disk if another instance wrote to storage_path."""
+        if not self.storage_path or not self.storage_path.exists():
+            return
+        try:
+            current_size = self.storage_path.stat().st_size
+        except OSError:
+            return
+        if current_size == self._loaded_size:
+            return
+        if current_size < self._loaded_size:
+            # File truncated or replaced; reset cleanly before re-reading
+            self._records.clear()
+            self._record_ids.clear()
+            self._incidents.clear()
+            self._proposals.clear()
+            self._actions.clear()
+            self._verifications.clear()
+            self._loaded_size = 0
+        self._load_from_storage()
 
     def _load_from_storage(self) -> None:
-        """Load records from existing storage file."""
+        """Load records from existing storage file (incrementally from _loaded_size)."""
         if not self.storage_path or not self.storage_path.exists():
             return
         with open(self.storage_path, "r", encoding="utf-8") as f:
+            if self._loaded_size > 0:
+                f.seek(self._loaded_size)
             for line in f:
                 line = line.strip()
                 if not line:
                     continue
                 try:
                     data = json.loads(line)
+                    rec_id = data["record_id"]
+                    if rec_id in self._record_ids:
+                        continue
                     rec = KnowledgeBaseRecord(
-                        record_id=data["record_id"],
+                        record_id=rec_id,
                         incident_id=data["incident_id"],
                         record_type=KnowledgeRecordType(data["record_type"]),
                         timestamp_utc=data["timestamp_utc"],
                         payload=data["payload"],
                     )
+                    self._record_ids.add(rec_id)
                     self._records.append(rec)
                     self._index_record(rec)
                 except Exception:
                     continue
+            self._loaded_size = f.tell()
 
     def _index_record(self, record: KnowledgeBaseRecord) -> None:
         """Index record into lookup maps."""
@@ -370,6 +405,7 @@ class IncidentKnowledgeBase:
 
     def get_dashboard_history(self, limit: int = 50) -> List[Dict[str, Any]]:
         """Return structured incident history for operator dashboards."""
+        self._sync_from_storage()
         effective_limit = int(getattr(limit, "default", limit)) if limit is not None else 50
         history: List[Dict[str, Any]] = []
         for inc_id, inc_info in sorted(
@@ -399,6 +435,7 @@ class IncidentKnowledgeBase:
 
     def get_incident(self, incident_id: str) -> Optional[Dict[str, Any]]:
         """Return full incident record including observations, diagnosis, actions, and verifications."""
+        self._sync_from_storage()
         inc = self._incidents.get(incident_id)
         if not inc:
             return None
@@ -417,6 +454,7 @@ class IncidentKnowledgeBase:
         status: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Return paginated list of incidents."""
+        self._sync_from_storage()
         effective_limit = int(getattr(limit, "default", limit)) if limit is not None else 50
         effective_offset = int(getattr(offset, "default", offset)) if offset is not None else 0
         all_incidents = list(self._incidents.values())
@@ -434,10 +472,12 @@ class IncidentKnowledgeBase:
 
     def get_action(self, action_id: str) -> Optional[Dict[str, Any]]:
         """Retrieve action details by action_id."""
+        self._sync_from_storage()
         return self._actions.get(action_id)
 
     def get_proposal(self, proposal_id: str) -> Optional[Dict[str, Any]]:
         """Retrieve proposal details by proposal_id."""
+        self._sync_from_storage()
         return self._proposals.get(proposal_id)
 
     def export_experiment_report(self, format: str = "json") -> str:

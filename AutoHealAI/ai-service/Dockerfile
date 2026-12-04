@@ -24,6 +24,7 @@ RUN chown -R appuser:appuser /app
 COPY ai-service/requirements.txt ./
 USER appuser
 RUN pip install --no-cache-dir --user -r requirements.txt
+RUN pip install --no-cache-dir --default-timeout=120 --user "psycopg2-binary>=2.9.9"
 
 # Copy application source and modules
 COPY --chown=appuser:appuser ai-service/main.py ./

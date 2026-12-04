@@ -86,9 +86,9 @@ docker compose build web-service ai-service api-gateway frontend
 ### Step 3: Start PostgreSQL and run Flyway database migrations (`V1`–`V3`)
 ```powershell
 docker compose up -d --wait postgres
-docker compose up --exit-code-from flyway flyway
+docker compose run --rm flyway
 ```
-Confirm `flyway` completes with exit code `0`.
+Confirm Flyway prints `Schema "public" is up to date` (or applies V1–V3) and exits `0`. *(Alternatively, skip Steps 3–6 and bring up all 10 containers in dependency order with a single command: `docker compose up -d --wait --remove-orphans`.)*
 
 ### Step 4: Start core backend services (`web-service` and `ai-service`)
 ```powershell
@@ -99,12 +99,15 @@ docker compose up -d --wait web-service ai-service
 ```powershell
 docker compose up -d --wait --remove-orphans api-gateway frontend
 ```
+*(Important: make sure both `api-gateway` AND `frontend` are passed so `http://localhost:80` / Nginx starts!)*
 
-### Step 6: Start the Observability pipeline (`tempo`, `otel-collector`, `prometheus`, `grafana`)
+### Step 6: Start the Observability pipeline + Disposable Demo Target (`autoheal-demo-target`)
 ```powershell
 docker compose up -d tempo otel-collector
 docker compose up -d --wait prometheus grafana
+docker compose -p autoheal-demo -f docker-compose.demo.yml up -d
 ```
+*(Starting `docker-compose.demo.yml` brings up `autoheal-demo-target` on port `8081` so **all 5 services** on Service Monitoring report green **`UP`**.)*
 
 ### Step 7: Verify all running services and open the UI
 ```powershell
@@ -116,6 +119,7 @@ curl.exe -fsS http://localhost:8000/health
 curl.exe -fsS http://localhost:80/api/overview
 curl.exe -fsS http://localhost:9090/-/healthy
 curl.exe -fsS http://localhost:3001/api/health
+curl.exe -fsS http://localhost:8081/health
 ```
 
 Open in your browser:
@@ -127,35 +131,70 @@ Open in your browser:
 
 ---
 
-## 4. Running Fault Simulations & Demonstrations Safely
+## 4. Testing Different Faults, Service Monitoring & PDF Reports
 
-1. **Via Web UI (Recommended Dry-Run Mode):**
-   - Open `http://localhost/fault-lab` (**Fault & Recovery Lab**).
-   - Select a supported fault scenario (e.g. `SCN_SVC_CRASH_WEB`), keep **Dry-Run Mode** enabled (live infrastructure mutations remain disabled unless explicitly authorized), and run the simulation.
-   - Inspect the generated incident under **Incidents** (`/incidents`) and download or verify the official PDF under **Reports Center** (`/reports`).
-   - *Safety Note:* `postgres` and observability/control-plane targets are permanently protected (`HTTP 403` denial + Gate 1b `BLOCKED` policy outcome regardless of confidence, dry-run setting, or `AUTOHEAL_RECOVERY_ENABLED`).
+### A. Testing Fault Scenarios from the Web UI (`http://localhost/fault-lab`)
+Open **Fault & Recovery Lab** (`/fault-lab`) and run any of the browser-enabled dry-run scenarios:
+1. **`SCN_ISOLATED_DEMO_TARGET_OUTAGE` (`autoheal-demo-target`):** Full `APPROVED` -> `DRY_RUN_SIMULATION` (`RESTART_CONTAINER`, `executed: true`, `infrastructure_mutated: false`) -> `RESOLVED_AFTER_RECOVERY` with complete telemetry, AI tasks A/B/C, policy table, execution, verification (3/3 probes), and PDF report.
+2. **`SCN_SVC_CRASH_WEB` (`web-service`):** Real model outputs (`DATABASE_UNAVAILABLE` / `postgres`) preserved verbatim -> flagged `CONTRADICTED_HYPOTHESIS` -> Gate 1b `BLOCKED` (protected target `postgres`) -> `RECOVERED_EXTERNALLY`.
+3. **`SCN_TRAFFIC_BURST` (`api-gateway`):** High gateway load (`gw_request_rate=185.0`, elevated latency & 5xx) evaluated through Task A/B/C and deterministic policy gates.
+4. **`SCN_NORMAL_BASELINE` (`api-gateway`):** Healthy baseline telemetry (`gw_availability=1.0`, `web_availability=1.0`) demonstrating fail-closed policy abstention (`NORMAL` / Gate 1).
+5. **Protected-Target Safety Proof (`SCN_DB_OUTAGE` on `postgres` or `SCN_SVC_CRASH_AI` on `ai-service`):** Server rejects direct mutations against protected infrastructure with **HTTP `403`** (`Protected-target policy denial`).
 
-2. **Via CLI Safe Dry-Run Script:**
+*(Note: Why are two rows in PDF Section 3 still marked `NOT AVAILABLE`? `PostgreSQL Engine CPU / Memory` requires `postgres_exporter` and `Worker Thread Telemetry` targets an uninstrumented worker, both intentionally omitted from this lab topology. All active telemetry rows, AI Task A/B/C sections, and Policy Gate sections populate with real measured/simulated values.)*
+
+### B. Testing `autoheal-demo-target` Live Outages via PowerShell (`:8081`)
+1. Start (or toggle) the disposable demo container:
    ```powershell
    cd C:\WT_EDI\AutoHeal-AI\AutoHealAI
-   $env:PYTHONPATH="."
-   python scripts/demonstrate_controlled_scenario.py
+   .\start-demo-target.bat
+   ```
+   Confirm `http://localhost/services` shows **all 5 services (`api-gateway`, `web-service`, `ai-service`, `postgres`, `autoheal-demo-target`) as `UP`** (click **Start Monitoring** if probes are not running yet).
+2. Inject a live fault into `autoheal-demo-target`:
+   - **HTTP 503 Outage:**
+     ```powershell
+     Invoke-RestMethod -Uri "http://127.0.0.1:8081/fault/inject" -Method POST -ContentType "application/json" -Body '{"target":"autoheal-demo-target","fault_type":"HTTP_503_OUTAGE"}'
+     ```
+   - **Simulated Service Crash:**
+     ```powershell
+     Invoke-RestMethod -Uri "http://127.0.0.1:8081/fault/inject" -Method POST -ContentType "application/json" -Body '{"target":"autoheal-demo-target","fault_type":"SERVICE_CRASH"}'
+     ```
+   - **Simulated DB Failure Signature:**
+     ```powershell
+     Invoke-RestMethod -Uri "http://127.0.0.1:8081/fault/inject" -Method POST -ContentType "application/json" -Body '{"target":"autoheal-demo-target","fault_type":"DATABASE_UNAVAILABLE"}'
+     ```
+3. Verify `autoheal-demo-target` reports `HTTP 503` (and transitions to `DOWN` in `/services` after 3 failed probes):
+   ```powershell
+   curl.exe -i http://127.0.0.1:8081/health
+   ```
+4. Clear the fault cleanly and watch probes restore `UP`:
+   ```powershell
+   Invoke-RestMethod -Uri "http://127.0.0.1:8081/fault/clear" -Method POST -ContentType "application/json" -Body '{"target":"autoheal-demo-target"}'
+   ```
+5. To stop the disposable demo container:
+   ```powershell
+   .\start-demo-target.bat stop
    ```
 
-3. **Optional Disposable Demo Target (`autoheal-demo-target` on port `8081`):**
-   ```powershell
-   cd C:\WT_EDI\AutoHeal-AI\AutoHealAI
-   docker compose -p autoheal-demo -f docker-compose.demo.yml up -d
-   Invoke-RestMethod -Uri "http://127.0.0.1:8081/health"
-   ```
-   Inject fault into the disposable target:
-   ```powershell
-   Invoke-RestMethod -Uri "http://127.0.0.1:8081/fault/inject" -Method POST -ContentType "application/json" -Body '{"target":"autoheal-demo-target","fault_type":"HTTP_503_OUTAGE"}'
-   ```
-   Clean up the disposable demo container when done:
-   ```powershell
-   docker compose -p autoheal-demo -f docker-compose.demo.yml down
-   ```
+### C. Testing Live `web-service` & Verifying `postgres` Health in Compose
+- **Verify `postgres` live readiness (`SELECT 1` + Spring Boot JDBC):**
+  ```powershell
+  curl.exe -sS http://localhost:80/api/health/dependencies
+  docker exec autoheal-postgres pg_isready -U autoheal_user -d autoheal
+  ```
+- **Test live `web-service` outage & recovery in Compose:**
+  ```powershell
+  docker stop autoheal-web-service
+  curl.exe -i http://localhost:80/api/web/health          # Returns 503 DEGRADED/DOWN
+  docker start autoheal-web-service
+  curl.exe -i http://localhost:80/api/web/health          # Restores 200 UP
+  ```
+- **Test CLI Controlled Dry-Run Script:**
+  ```powershell
+  cd C:\WT_EDI\AutoHeal-AI\AutoHealAI
+  $env:PYTHONPATH="."
+  python scripts/demonstrate_controlled_scenario.py
+  ```
 
 ---
 
